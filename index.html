@@ -131,39 +131,27 @@
     .btn-kuromi-secondary {
       background-color: var(--card-inner);
       color: var(--text-sub);
-      font-weight: 600;
       border: 1.5px solid var(--pill-border);
       border-radius: 10px;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+      font-weight: 600;
       transition: all 0.15s ease;
       cursor: pointer;
     }
 
     .btn-kuromi-secondary:hover {
-      border-color: var(--border-glow);
+      border-color: #ff69b4;
       color: var(--text-main);
     }
 
-    .btn-kuromi-secondary:active {
-      transform: translateY(2px);
-    }
-
-    /* Quick Copy White/Pastel Pill Button (Matches Screenshot) */
+    /* Quick Copy Small White/Lilac Pill Button */
     .btn-quick-copy {
       background-color: #ffffff;
-      color: #1e132d;
+      color: #181224;
       font-weight: 700;
-      border: 2px solid #e0aaff;
-      border-radius: 9px;
-      box-shadow: 0 2px 0 #9d4edd;
-      transition: all 0.14s ease;
+      border-radius: 8px;
+      border: 1.5px solid #e0aaff;
+      transition: all 0.15s ease;
       cursor: pointer;
-    }
-
-    body.pastel-mode .btn-quick-copy {
-      background-color: #231236;
-      color: #ffffff;
-      border-color: #ff69b4;
     }
 
     .btn-quick-copy:hover {
@@ -173,8 +161,56 @@
       transform: translateY(-1px);
     }
 
-    .btn-quick-copy:active {
-      transform: translateY(1px);
+    body.pastel-mode .btn-quick-copy {
+      background-color: #7b2cbf;
+      color: #ffffff;
+      border-color: #c084fc;
+    }
+
+    body.pastel-mode .btn-quick-copy:hover {
+      background-color: #ff69b4;
+      color: #ffffff;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Pastel Mode Text & Badge Contrast Fixes */
+    body.pastel-mode .unique-digits-row {
+      color: #581c87;
+    }
+
+    body.pastel-mode #uniqueDigitsDisplay {
+      color: #4c1d95 !important;
+      background-color: #f3e8ff;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      border: 1px solid #d8b4fe;
+    }
+
+    body.pastel-mode #uniqueCountDisplay {
+      color: #db2777 !important;
+    }
+
+    body.pastel-mode .set-count-badge {
+      background-color: #f3e8ff !important;
+      color: #581c87 !important;
+      border-color: #c084fc !important;
+    }
+
+    body.pastel-mode .quick-subtext {
+      color: #6b21a8 !important;
+    }
+
+    body.pastel-mode .execution-card {
+      background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%) !important;
+    }
+
+    body.pastel-mode .execution-card .quick-subtext {
+      color: #701a75 !important;
+    }
+
+    body.pastel-mode footer {
+      color: #6b21a8 !important;
     }
 
     /* Number Badge Chips inside Cards */
@@ -478,7 +514,7 @@
             type="text"
             inputmode="numeric"
             maxlength="10"
-            value="15790"
+            value=""
             oninput="handleNumberInput(this)"
             placeholder="กรอกตัวเลขวิน"
             aria-label="กรอกตัวเลขสำหรับวินเลข"
@@ -499,20 +535,11 @@
           </button>
         </div>
 
-        <!-- Helper Row: Unique digits & Separator Option -->
-        <div class="mt-3 pt-2.5 border-t border-[#9d4edd]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#d8b4fe]">
+        <!-- Helper Row: Unique digits -->
+        <div class="unique-digits-row mt-3 pt-2.5 border-t border-[#9d4edd]/25 flex items-center justify-center sm:justify-start text-xs text-[#d8b4fe]">
           <div>
-            เลขที่นำมาวิน (<span id="uniqueCountDisplay" class="font-bold text-[#ff69b4]">5</span> ตัว):
-            <span id="uniqueDigitsDisplay" class="font-bold text-white ml-1">1, 5, 7, 9, 0</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <label for="copySeparator" class="opacity-80">ตัวคั่นคัดลอก:</label>
-            <select id="copySeparator" class="bg-[#211932] text-white border border-[#9d4edd] rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-[#ff69b4] cursor-pointer">
-              <option value=" ">เว้นวรรค (15 17)</option>
-              <option value=", ">ลูกน้ำ (15, 17)</option>
-              <option value="-">ขีดกลาง (15-17)</option>
-              <option value="\n">ขึ้นบรรทัดใหม่</option>
-            </select>
+            เลขที่นำมาวิน (<span id="uniqueCountDisplay" class="font-bold text-[#ff69b4]">0</span> ตัว):
+            <span id="uniqueDigitsDisplay" class="font-bold ml-1" style="color: var(--text-main);">-</span>
           </div>
         </div>
       </div>
@@ -530,7 +557,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">2 ตัวปกติ</h2>
-            <span id="count-2normal" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
+            <span id="count-2normal" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
           </div>
           <button onclick="copyCategory('2normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอก
@@ -543,7 +570,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">2 ตัวรวมเบิ้ล</h2>
-            <span id="count-2double" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
+            <span id="count-2double" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
           </div>
           <button onclick="copyCategory('2double', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอก
@@ -559,7 +586,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวปกติ</h2>
-            <span id="count-3normal" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
+            <span id="count-3normal" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
           </div>
           <button onclick="copyCategory('3normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอก
@@ -572,7 +599,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวปกติรวมตอง</h2>
-            <span id="count-3triple" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
+            <span id="count-3triple" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
           </div>
           <button onclick="copyCategory('3triple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอก
@@ -588,7 +615,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวรวมหาม</h2>
-            <span id="count-3ham" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">30 ชุด</span>
+            <span id="count-3ham" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">30 ชุด</span>
           </div>
           <button onclick="copyCategory('3ham', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอก
@@ -601,7 +628,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs opacity-0 select-none">0 ชุด</span>
             <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวรวมหามตอง</h2>
-            <span id="count-3hamtriple" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">35 ชุด</span>
+            <span id="count-3hamtriple" class="set-count-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">35 ชุด</span>
           </div>
           <button onclick="copyCategory('3hamtriple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
             คัดลอกชุดใหญ่
@@ -628,7 +655,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เลขพี่น้อง</div>
-            <div class="text-xs text-[#d8b4fe]">20 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">20 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('siblings', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -638,7 +665,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">10 แต้ม</div>
-            <div class="text-xs text-[#d8b4fe]">12 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">12 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('tenPoints', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -648,7 +675,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เบิ้ลหน้า</div>
-            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('frontDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -658,7 +685,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เบิ้ลหลัง</div>
-            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('backDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -671,7 +698,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">3 ตัวหาม</div>
-            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('sandwich', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -681,7 +708,7 @@
         <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เลขเรียง</div>
-            <div class="text-xs text-[#d8b4fe]">10 ชุด</div>
+            <div class="quick-subtext text-xs text-[#d8b4fe]">10 ชุด</div>
           </div>
           <button onclick="copyQuickPreset('straight', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
@@ -689,13 +716,13 @@
         </div>
 
         <!-- Wide Execution Set Card (2 Columns Wide on Desktop) -->
-        <div class="result-card sm:col-span-2 px-4 py-3.5 flex items-center justify-between gap-3 border-[#ff69b4] bg-gradient-to-r from-[#1f1530] to-[#2c193d]">
+        <div class="execution-card result-card sm:col-span-2 px-4 py-3.5 flex items-center justify-between gap-3 border-[#ff69b4] bg-gradient-to-r from-[#1f1530] to-[#2c193d]">
           <div>
             <div class="font-bold text-sm sm:text-base text-[#ff69b4] flex items-center gap-1.5">
               <span>💀</span>
               <span>ชุดประหาร</span>
             </div>
-            <div class="text-xs text-[#e0aaff]">ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + หาม)</div>
+            <div class="quick-subtext text-xs text-[#e0aaff]">ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + หาม)</div>
           </div>
           <button onclick="copyQuickPreset('execution270', this)" class="btn-kuromi-primary px-4 py-2 text-xs sm:text-sm shrink-0">
             คัดลอกชุดใหญ่
@@ -979,7 +1006,7 @@
 
     function resetSample() {
       const input = document.getElementById('numberInput');
-      input.value = '15790';
+      input.value = '';
       calculateWin(false);
       playPopSound(740);
     }
@@ -999,7 +1026,8 @@
     }
 
     function getFormattedString(arr) {
-      const sepVal = document.getElementById('copySeparator').value;
+      const sepEl = document.getElementById('copySeparator');
+      const sepVal = sepEl ? sepEl.value : ' ';
       const actualSep = sepVal === '\\n' ? '\n' : sepVal;
       return arr.join(actualSep);
     }
@@ -1042,6 +1070,7 @@
       const isPastel = document.body.classList.contains('pastel-mode');
       document.getElementById('themeIcon').textContent = isPastel ? '🌸' : '🌙';
       document.getElementById('themeLabel').textContent = isPastel ? 'Pastel Kuromi' : 'Dark Kuromi';
+      initSeasonParticles();
       playPopSound(isPastel ? 860 : 520);
     }
 
@@ -1065,55 +1094,64 @@
       const h = seasonCanvas.height || window.innerHeight;
       const x = Math.random() * w;
       const y = randomY ? Math.random() * h : -20;
+      const isPastel = document.body.classList.contains('pastel-mode');
 
       if (season === 'winter') {
+        const pastelSnowColors = ['#a855f7', '#ec4899', '#8b5cf6', '#c084fc'];
         return {
           x, y,
-          size: 2.5 + Math.random() * 4.5,
-          speedY: 0.7 + Math.random() * 1.4,
-          speedX: (Math.random() - 0.5) * 0.6,
+          size: isPastel ? (3 + Math.random() * 4.5) : (2.5 + Math.random() * 4.5),
+          speedY: 0.28 + Math.random() * 0.55,
+          speedX: (Math.random() - 0.5) * 0.25,
           wobble: Math.random() * Math.PI * 2,
-          wobbleSpeed: 0.015 + Math.random() * 0.02,
-          alpha: 0.45 + Math.random() * 0.5,
-          isCross: Math.random() > 0.65
+          wobbleSpeed: 0.008 + Math.random() * 0.01,
+          alpha: isPastel ? (0.55 + Math.random() * 0.4) : (0.45 + Math.random() * 0.5),
+          isCross: Math.random() > 0.55,
+          color: isPastel ? pastelSnowColors[Math.floor(Math.random() * pastelSnowColors.length)] : '#ffffff'
         };
       } else if (season === 'spring') {
-        const sakuraColors = ['#ffb7d5', '#ff85c0', '#f3c4fb', '#ffc8dd'];
+        const sakuraColors = isPastel
+          ? ['#ff4da6', '#db2777', '#a855f7', '#f43f5e']
+          : ['#ffb7d5', '#ff85c0', '#f3c4fb', '#ffc8dd'];
         return {
           x, y,
           size: 6 + Math.random() * 6,
-          speedY: 0.8 + Math.random() * 1.3,
-          speedX: 0.4 + Math.random() * 0.9,
+          speedY: 0.32 + Math.random() * 0.55,
+          speedX: 0.18 + Math.random() * 0.35,
           rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 3,
+          rotSpeed: (Math.random() - 0.5) * 1.4,
           wobble: Math.random() * Math.PI * 2,
           color: sakuraColors[Math.floor(Math.random() * sakuraColors.length)],
-          alpha: 0.65 + Math.random() * 0.35
+          alpha: 0.7 + Math.random() * 0.3
         };
       } else if (season === 'autumn') {
-        const autumnColors = ['#ff7b54', '#ffb26b', '#ff5d8f', '#c77dff'];
+        const autumnColors = isPastel
+          ? ['#ea580c', '#db2777', '#7c3aed', '#e11d48']
+          : ['#ff7b54', '#ffb26b', '#ff5d8f', '#c77dff'];
         return {
           x, y,
           size: 7 + Math.random() * 6,
-          speedY: 0.9 + Math.random() * 1.5,
-          speedX: (Math.random() - 0.3) * 1.1,
+          speedY: 0.35 + Math.random() * 0.6,
+          speedX: (Math.random() - 0.3) * 0.45,
           rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 3.5,
+          rotSpeed: (Math.random() - 0.5) * 1.6,
           wobble: Math.random() * Math.PI * 2,
           color: autumnColors[Math.floor(Math.random() * autumnColors.length)],
-          alpha: 0.7 + Math.random() * 0.3
+          alpha: 0.75 + Math.random() * 0.25
         };
       } else {
-        // Summer Starlight / Kuromi Fireflies
-        const starColors = ['#ff69b4', '#e0aaff', '#ffd166', '#c77dff'];
+        // Summer Starlight / Kuromi Sparkles
+        const starColors = isPastel
+          ? ['#db2777', '#7c3aed', '#f59e0b', '#9333ea']
+          : ['#ff69b4', '#e0aaff', '#ffd166', '#c77dff'];
         return {
           x,
           y: Math.random() * h,
-          size: 2.5 + Math.random() * 3.5,
-          speedY: -0.25 - Math.random() * 0.5,
-          speedX: (Math.random() - 0.5) * 0.5,
+          size: isPastel ? (3 + Math.random() * 4) : (2.5 + Math.random() * 3.5),
+          speedY: -0.1 - Math.random() * 0.22,
+          speedX: (Math.random() - 0.5) * 0.22,
           pulse: Math.random() * Math.PI * 2,
-          pulseSpeed: 0.04 + Math.random() * 0.04,
+          pulseSpeed: 0.02 + Math.random() * 0.02,
           color: starColors[Math.floor(Math.random() * starColors.length)]
         };
       }
@@ -1185,6 +1223,7 @@
         if (currentSeason !== 'off') {
           const w = seasonCanvas.width;
           const h = seasonCanvas.height;
+          const isPastel = document.body.classList.contains('pastel-mode');
 
           for (let i = 0; i < seasonParticles.length; i++) {
             const p = seasonParticles[i];
@@ -1196,13 +1235,13 @@
 
               sCtx.save();
               sCtx.globalAlpha = p.alpha;
-              sCtx.fillStyle = '#ffffff';
-              sCtx.strokeStyle = '#e0aaff';
-              sCtx.shadowColor = '#ffffff';
+              sCtx.fillStyle = p.color || (isPastel ? '#a855f7' : '#ffffff');
+              sCtx.strokeStyle = isPastel ? '#ff4da6' : '#e0aaff';
+              sCtx.shadowColor = isPastel ? 'rgba(168, 85, 247, 0.45)' : '#ffffff';
               sCtx.shadowBlur = 6;
 
               if (p.isCross) {
-                sCtx.lineWidth = 1.4;
+                sCtx.lineWidth = 1.6;
                 sCtx.beginPath();
                 sCtx.moveTo(p.x - p.size, p.y);
                 sCtx.lineTo(p.x + p.size, p.y);
@@ -1218,9 +1257,9 @@
 
               if (p.y > h + 15) seasonParticles[i] = createSeasonParticle('winter', false);
             } else if (currentSeason === 'spring' || currentSeason === 'autumn') {
-              p.wobble += 0.025;
+              p.wobble += 0.012;
               p.rotation += p.rotSpeed;
-              p.x += p.speedX + Math.sin(p.wobble) * 0.7;
+              p.x += p.speedX + Math.sin(p.wobble) * 0.35;
               p.y += p.speedY;
 
               sCtx.save();
@@ -1228,6 +1267,10 @@
               sCtx.rotate((p.rotation * Math.PI) / 180);
               sCtx.globalAlpha = p.alpha;
               sCtx.fillStyle = p.color;
+              if (isPastel) {
+                sCtx.shadowColor = 'rgba(147, 51, 234, 0.25)';
+                sCtx.shadowBlur = 4;
+              }
 
               // Draw cute petal / leaf shape
               sCtx.beginPath();
@@ -1248,12 +1291,12 @@
               if (p.x < -15) p.x = w + 15;
               if (p.x > w + 15) p.x = -15;
 
-              const glowAlpha = 0.25 + ((Math.sin(p.pulse) + 1) / 2) * 0.75;
+              const glowAlpha = (isPastel ? 0.45 : 0.25) + ((Math.sin(p.pulse) + 1) / 2) * (isPastel ? 0.55 : 0.75);
               sCtx.save();
               sCtx.globalAlpha = glowAlpha;
               sCtx.fillStyle = p.color;
               sCtx.shadowColor = p.color;
-              sCtx.shadowBlur = 12;
+              sCtx.shadowBlur = isPastel ? 8 : 12;
               sCtx.beginPath();
               sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
               sCtx.fill();
@@ -2007,7 +2050,7 @@
       requestAnimationFrame(updateWalkingKuromi);
     }
 
-    // Initialize default sample '15790', Season Canvas & Mascot Squad on load
+    // Initialize empty input, Season Canvas & Mascot Squad on load
     window.addEventListener('resize', resizeSeasonCanvas);
     window.onload = function () {
       calculateWin(false);
