@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💀 WINSUDHOD | วินเลขสุดโหด ธีมคุโรมิ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kanit / Mali & Fredoka for crisp Thai numbers and Kuromi aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:wght@400;500;600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       KUROMI GOTHIC-CUTE & PASTEL PUNK THEME
+       ========================================= */
+    :root {
+      --bg-primary: #0f0b16;
+      --bg-dot: #231934;
+      --card-bg: #181224;
+      --card-inner: #211932;
+      --border-main: #9d4edd;
+      --border-glow: #ff69b4;
+      --text-main: #ffffff;
+      --text-sub: #d8b4fe;
+      --pill-bg: #261d3a;
+      --pill-border: #4c3575;
+      --btn-grad-start: #9d4edd;
+      --btn-grad-end: #ff4da6;
+      --btn-shadow: #6b21a8;
+    }
+
+    /* Optional Pastel Lilac Kuromi Mode */
+    body.pastel-mode {
+      --bg-primary: #f6ebff;
+      --bg-dot: #e2c6ff;
+      --card-bg: #ffffff;
+      --card-inner: #f9f2ff;
+      --border-main: #7b2cbf;
+      --border-glow: #ff4da6;
+      --text-main: #231236;
+      --text-sub: #6b21a8;
+      --pill-bg: #f3e5ff;
+      --pill-border: #c084fc;
+      --btn-grad-start: #7b2cbf;
+      --btn-grad-end: #ff4da6;
+      --btn-shadow: #3b0764;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Kanit', sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px),
+        radial-gradient(var(--bg-dot) 1.5px, var(--bg-primary) 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .font-kuromi {
+      font-family: 'Fredoka', 'Mali', 'Kanit', sans-serif;
+    }
+
+    /* Kuromi Header Divider */
+    .header-bar {
+      background: linear-gradient(180deg, rgba(24, 18, 36, 0.96) 0%, rgba(15, 11, 22, 0.92) 100%);
+      border-bottom: 2px solid var(--border-glow);
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.22);
+    }
+
+    body.pastel-mode .header-bar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Main Input Container Card */
+    .kuromi-panel {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-main);
+      border-radius: 20px;
+      box-shadow: 0 6px 0 var(--border-glow), 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    /* Individual Result Category Card */
+    .result-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-main);
+      border-radius: 18px;
+      box-shadow: 0 4px 0 rgba(157, 78, 221, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .result-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 6px 0 var(--border-glow), 0 10px 24px rgba(255, 105, 180, 0.18);
+    }
+
+    /* Primary Kuromi Pink-Purple Copy / Action Button */
+    .btn-kuromi-primary {
+      background: linear-gradient(90deg, var(--btn-grad-start) 0%, var(--btn-grad-end) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      box-shadow: 0 3px 0 var(--btn-shadow);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .btn-kuromi-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-kuromi-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-shadow);
+    }
+
+    /* Secondary Dark Purple Clear Button */
+    .btn-kuromi-secondary {
+      background-color: var(--card-inner);
+      color: var(--text-sub);
+      font-weight: 600;
+      border: 1.5px solid var(--pill-border);
+      border-radius: 10px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-kuromi-secondary:hover {
+      border-color: var(--border-glow);
+      color: var(--text-main);
+    }
+
+    .btn-kuromi-secondary:active {
+      transform: translateY(2px);
+    }
+
+    /* Quick Copy White/Pastel Pill Button (Matches Screenshot) */
+    .btn-quick-copy {
+      background-color: #ffffff;
+      color: #1e132d;
+      font-weight: 700;
+      border: 2px solid #e0aaff;
+      border-radius: 9px;
+      box-shadow: 0 2px 0 #9d4edd;
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+
+    body.pastel-mode .btn-quick-copy {
+      background-color: #231236;
+      color: #ffffff;
+      border-color: #ff69b4;
+    }
+
+    .btn-quick-copy:hover {
+      background-color: #ff69b4;
+      color: #ffffff;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-quick-copy:active {
+      transform: translateY(1px);
+    }
+
+    /* Number Badge Chips inside Cards */
+    .num-chip {
+      background-color: var(--pill-bg);
+      color: var(--text-main);
+      border: 1px solid var(--pill-border);
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      min-width: 2.35rem;
+      padding: 0.28rem 0.45rem;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      user-select: all;
+    }
+
+    .num-chip:hover {
+      border-color: #ff69b4;
+      transform: scale(1.06);
+    }
+
+    /* Big Numeric Input Field */
+    .digit-input {
+      background-color: var(--card-inner);
+      border: 2px solid var(--pill-border);
+      color: #ff69b4;
+      text-shadow: 0 0 14px rgba(255, 105, 180, 0.35);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .digit-input:focus {
+      outline: none;
+      border-color: #ff69b4;
+      box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.25);
+    }
+
+    /* Floating Kuromi Sparkles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-pink-500 selection:text-white">
+
+  <!-- Subtle Background Kuromi Decorations -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+    <div class="absolute top-24 left-[4%] text-2xl float-slow">😈</div>
+    <div class="absolute top-44 right-[5%] text-2xl float-slow" style="animation-delay:1.2s">💀</div>
+    <div class="absolute bottom-32 left-[6%] text-2xl float-slow" style="animation-delay:2s">💜</div>
+    <div class="absolute bottom-20 right-[5%] text-2xl float-slow" style="animation-delay:0.8s">🎀</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-[#1e142e] text-white border-2 border-[#ff69b4] px-5 py-2.5 rounded-full shadow-[0_6px_20px_rgba(255,105,180,0.45)] flex items-center gap-2.5 text-sm font-semibold">
+      <span id="toastIcon" class="text-lg">💀</span>
+      <span id="toastMsg">คัดลอกชุดเลขเรียบร้อยแล้ว!</span>
+    </div>
+  </div>
+
+  <!-- =========================================
+       TOP HEADER BAR (Kuromi Mascot + WINSUDHOD)
+       ========================================= -->
+  <header class="header-bar sticky top-0 z-30 w-full py-3 px-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <!-- Left Spacer for Centered Logo on Desktop -->
+      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#e0aaff]">
+        <span class="px-2.5 py-1 rounded-full bg-[#9d4edd]/20 border border-[#9d4edd]/50">💜 Kuromi Edition</span>
+      </div>
+
+      <!-- Center Brand Logo (Matches Screenshot Top Center) -->
+      <a href="#" onclick="resetSample(); return false;" class="flex items-center gap-2.5 mx-auto sm:mx-0 group">
+        <!-- Custom SVG Kuromi Jester Skull Badge -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9d4edd] to-[#ff4da6] p-0.5 shadow-[0_0_15px_rgba(255,105,180,0.55)] group-hover:scale-105 transition">
+          <div class="w-full h-full bg-[#161022] rounded-[10px] flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-8 h-8">
+              <!-- Jester Ears -->
+              <path d="M28 45 L14 14 L42 32 Z" fill="#9d4edd" />
+              <circle cx="14" cy="14" r="6" fill="#ff69b4" />
+              <path d="M72 45 L86 14 L58 32 Z" fill="#9d4edd" />
+              <circle cx="86" cy="14" r="6" fill="#ff69b4" />
+              <!-- Pink Skull -->
+              <ellipse cx="50" cy="54" rx="26" ry="21" fill="#ff69b4" />
+              <rect x="37" y="69" width="26" height="12" rx="4" fill="#ff69b4" />
+              <circle cx="41" cy="53" r="5" fill="#161022" />
+              <circle cx="59" cy="53" r="5" fill="#161022" />
+              <line x1="44" y1="73" x2="44" y2="81" stroke="#161022" stroke-width="2.5" />
+              <line x1="50" y1="73" x2="50" y2="81" stroke="#161022" stroke-width="2.5" />
+              <line x1="56" y1="73" x2="56" y2="81" stroke="#161022" stroke-width="2.5" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-kuromi text-2xl sm:text-3xl font-bold tracking-wider bg-gradient-to-r from-[#e0aaff] via-[#ff69b4] to-[#9d4edd] bg-clip-text text-transparent drop-shadow">
+            WINSUDHOD
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Theme Toggle Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-white border border-[#9d4edd] hover:border-[#ff69b4] transition flex items-center gap-1.5 cursor-pointer">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden xs:inline">Dark Kuromi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       MAIN CONTENT AREA
+       ========================================= -->
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. INPUT BOX SECTION (Matches Top Centered Box in Screenshot) -->
+    <section class="max-w-2xl mx-auto">
+      <div class="kuromi-panel p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-2.5 text-xs sm:text-sm">
+          <span class="font-semibold text-[#e0aaff] flex items-center gap-1.5">
+            <span>😈</span>
+            <span>ใส่เลขที่ต้องการวิน (0-9)</span>
+          </span>
+          <!-- Copy Separator Selector -->
+          <div class="flex items-center gap-1.5">
+            <span class="opacity-75 text-xs">รูปแบบคัดลอก:</span>
+            <select id="copySeparator" class="bg-[#261d3a] text-white text-xs font-semibold px-2 py-1 rounded-lg border border-[#9d4edd] focus:outline-none focus:border-[#ff69b4]">
+              <option value=" ">เว้นวรรค (15 17)</option>
+              <option value=", ">ลูกน้ำ (15, 17)</option>
+              <option value="-">ขีดกลาง (15-17)</option>
+              <option value="\n">ขึ้นบรรทัดใหม่</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Large Centered Input Field -->
+        <div class="relative mb-3.5">
+          <input
+            type="text"
+            id="numberInput"
+            inputmode="numeric"
+            maxlength="10"
+            value="15790"
+            placeholder="กรอกเลขเช่น 15790"
+            oninput="handleNumberInput(this)"
+            onkeydown="if(event.key==='Enter') calculateWin()"
+            class="digit-input w-full py-3.5 sm:py-4 px-4 text-center font-kuromi text-2xl sm:text-3xl font-bold tracking-[0.18em]"
+          />
+          <div id="uniqueHint" class="text-center text-[11px] mt-1.5 text-[#d8b4fe] opacity-85">
+            เลขเด่นที่ใช้คำนวณ: <span id="uniqueDigitsDisplay" class="font-bold text-[#ff69b4]">1, 5, 7, 9, 0</span> (<span id="uniqueCountDisplay">5</span> ตัว)
+          </div>
+        </div>
+
+        <!-- Two Action Buttons: ล้างข้อมูล & วินเลขสุดโหด -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="clearInput()" class="btn-kuromi-secondary py-2.5 sm:py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-1.5">
+            <span>🧹</span>
+            <span>ล้างข้อมูล</span>
+          </button>
+          <button onclick="calculateWin(true)" class="btn-kuromi-primary py-2.5 sm:py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-1.5">
+            <span>💀</span>
+            <span>วินเลขสุดโหด</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAIN 6-CARD RESULT GRID (3 Columns Matching Screenshot Layout) -->
+    <section aria-label="ผลลัพธ์การวินเลข">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-start">
+
+        <!-- COLUMN 1: 2 ตัวปกติ & 2 ตัวรวมเบิ้ล -->
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Card 1: 2 ตัวปกติ -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">2 ตัว</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">2 ตัวปกติ</h2>
+              <span id="count-2normal" class="text-xs font-bold text-[#d8b4fe]">10 ชุด</span>
+            </div>
+            <button onclick="copyCategory('2normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอก
+            </button>
+            <div id="list-2normal" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+
+          <!-- Card 2: 2 ตัวรวมเบิ้ล -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">เบิ้ล</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">2 ตัวรวมเบิ้ล</h2>
+              <span id="count-2double" class="text-xs font-bold text-[#d8b4fe]">15 ชุด</span>
+            </div>
+            <button onclick="copyCategory('2double', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอก
+            </button>
+            <div id="list-2double" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: 3 ตัวปกติ & 3 ตัวปกติรวมตอง -->
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Card 3: 3 ตัวปกติ -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">3 ตัว</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวปกติ</h2>
+              <span id="count-3normal" class="text-xs font-bold text-[#d8b4fe]">10 ชุด</span>
+            </div>
+            <button onclick="copyCategory('3normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอก
+            </button>
+            <div id="list-3normal" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+
+          <!-- Card 4: 3 ตัวปกติรวมตอง -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">ตอง</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวปกติรวมตอง</h2>
+              <span id="count-3triple" class="text-xs font-bold text-[#d8b4fe]">15 ชุด</span>
+            </div>
+            <button onclick="copyCategory('3triple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอก
+            </button>
+            <div id="list-3triple" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: 3 ตัวรวมหาม & 3 ตัวรวมหามตอง -->
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Card 5: 3 ตัวรวมหาม -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">หาม</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวรวมหาม</h2>
+              <span id="count-3ham" class="text-xs font-bold text-[#d8b4fe]">30 ชุด</span>
+            </div>
+            <button onclick="copyCategory('3ham', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอก
+            </button>
+            <div id="list-3ham" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+
+          <!-- Card 6: 3 ตัวรวมหามตอง -->
+          <div class="result-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">ชุดใหญ่</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวรวมหามตอง</h2>
+              <span id="count-3hamtriple" class="text-xs font-bold text-[#d8b4fe]">35 ชุด</span>
+            </div>
+            <button onclick="copyCategory('3hamtriple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+              คัดลอกชุดใหญ่
+            </button>
+            <div id="list-3hamtriple" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. QUICK COPY PRESETS SECTION (Matches Bottom Section in Screenshot) -->
+    <section class="pt-4 border-t border-[#9d4edd]/40">
+      <div class="text-center mb-5">
+        <h2 class="text-lg sm:text-xl font-bold text-[#ff69b4] inline-flex items-center gap-2">
+          <span>🎀</span>
+          <span>ชุดเลขด่วน (Quick Copy)</span>
+          <span>💀</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Quick 1: เลขพี่น้อง (20 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">เลขพี่น้อง</div>
+            <div class="text-xs text-[#d8b4fe]">20 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('siblings', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 2: 10 แต้ม (12 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">10 แต้ม</div>
+            <div class="text-xs text-[#d8b4fe]">12 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('tenPoints', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 3: เบิ้ลหน้า (90 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">เบิ้ลหน้า</div>
+            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('frontDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 4: เบิ้ลหลัง (90 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">เบิ้ลหลัง</div>
+            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('backDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 5: 3 ตัวหาม (90 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">3 ตัวหาม</div>
+            <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('sandwich', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 6: เลขเรียง (10 ชุด) -->
+        <div class="result-card p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base">เลขเรียง</div>
+            <div class="text-xs text-[#d8b4fe]">10 ชุด</div>
+          </div>
+          <button onclick="copyQuickPreset('straight', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+            คัดลอก
+          </button>
+        </div>
+
+        <!-- Quick 7: ชุดประหาร ชุดใหญ่ 270 ชุด (Spans 2 columns on desktop like screenshot) -->
+        <div class="result-card p-4 sm:col-span-2 border-[#ff69b4] bg-gradient-to-r from-[#241638] to-[#181224] flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-[#ff69b4] flex items-center gap-1.5">
+              <span>💀</span>
+              <span>ชุดประหาร</span>
+            </div>
+            <div class="text-xs text-[#e0aaff]">ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + 3 ตัวหาม)</div>
+          </div>
+          <button onclick="copyQuickPreset('execution270', this)" class="btn-kuromi-primary px-4 py-2 text-xs sm:text-sm shrink-0">
+            คัดลอกชุดใหญ่
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-5 text-xs opacity-75 border-t border-[#9d4edd]/20 mt-8">
+    <p>💜 <span class="font-kuromi font-bold text-[#ff69b4]">WINSUDHOD</span> • Kuromi Gothic Cute Edition 💀</p>
+  </footer>
+
+  <!-- =========================================
+       JAVASCRIPT: WIN NUMBER ENGINE & COPY SYSTEM
+       ========================================= -->
+  <script>
+    // Store currently generated lists for instant copying
+    const currentResults = {
+      '2normal': [],
+      '2double': [],
+      '3normal': [],
+      '3triple': [],
+      '3ham': [],
+      '3hamtriple': []
+    };
+
+    // Pre-computed Quick Copy Preset Sets
+    const quickPresets = (() => {
+      // 1. เลขพี่น้อง (20 ชุด)
+      const siblings = [
+        '01', '10', '12', '21', '23', '32', '34', '43', '45', '54',
+        '56', '65', '67', '76', '78', '87', '89', '98', '90', '09'
+      ];
+
+      // 2. 10 แต้ม (12 ชุด)
+      const tenPoints = [
+        '19', '91', '28', '82', '37', '73', '46', '64', '55', '00', '10', '01'
+      ];
+
+      // 3. เบิ้ลหน้า (AAB where A != B -> 90 ชุด)
+      const frontDouble = [];
+      for (let a = 0; a <= 9; a++) {
+        for (let b = 0; b <= 9; b++) {
+          if (a !== b) frontDouble.push(`${a}${a}${b}`);
+        }
+      }
+
+      // 4. เบิ้ลหลัง (ABB where A != B -> 90 ชุด)
+      const backDouble = [];
+      for (let a = 0; a <= 9; a++) {
+        for (let b = 0; b <= 9; b++) {
+          if (a !== b) backDouble.push(`${a}${b}${b}`);
+        }
+      }
+
+      // 5. 3 ตัวหาม (ABA where A != B -> 90 ชุด)
+      const sandwich = [];
+      for (let a = 0; a <= 9; a++) {
+        for (let b = 0; b <= 9; b++) {
+          if (a !== b) sandwich.push(`${a}${b}${a}`);
+        }
+      }
+
+      // 6. เลขเรียง (10 ชุด)
+      const straight = [
+        '012', '123', '234', '345', '456', '567', '678', '789', '890', '901'
+      ];
+
+      // 7. ชุดประหาร ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + 3 ตัวหาม)
+      const execution270 = [...frontDouble, ...backDouble, ...sandwich];
+
+      return {
+        siblings,
+        tenPoints,
+        frontDouble,
+        backDouble,
+        sandwich,
+        straight,
+        execution270
+      };
+    })();
+
+    const presetNames = {
+      siblings: 'เลขพี่น้อง (20 ชุด)',
+      tenPoints: '10 แต้ม (12 ชุด)',
+      frontDouble: 'เบิ้ลหน้า (90 ชุด)',
+      backDouble: 'เบิ้ลหลัง (90 ชุด)',
+      sandwich: '3 ตัวหาม (90 ชุด)',
+      straight: 'เลขเรียง (10 ชุด)',
+      execution270: 'ชุดประหาร ชุดใหญ่ (270 ชุด)'
+    };
+
+    const categoryNames = {
+      '2normal': '2 ตัวปกติ',
+      '2double': '2 ตัวรวมเบิ้ล',
+      '3normal': '3 ตัวปกติ',
+      '3triple': '3 ตัวปกติรวมตอง',
+      '3ham': '3 ตัวรวมหาม',
+      '3hamtriple': '3 ตัวรวมหามตอง'
+    };
+
+    /* -----------------------------------------
+       SOUND EFFECT (Subtle Cute Kuromi Pop)
+       ----------------------------------------- */
+    let audioCtx = null;
+    function playPopSound(freq = 720) {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.11);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------
+       TOAST NOTIFICATION
+       ----------------------------------------- */
+    let toastTimer = null;
+    function showToast(message, icon = '💀') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    /* -----------------------------------------
+       INPUT SANITIZATION & CORE WIN LOGIC
+       ----------------------------------------- */
+    function handleNumberInput(el) {
+      // Allow digits 0-9 only
+      el.value = el.value.replace(/[^0-9]/g, '');
+      calculateWin(false);
+    }
+
+    function getUniqueDigits(rawStr) {
+      const seen = new Set();
+      const digits = [];
+      for (const ch of rawStr) {
+        if (/[0-9]/.test(ch) && !seen.has(ch)) {
+          seen.add(ch);
+          digits.push(ch);
+        }
+      }
+      return digits;
+    }
+
+    function calculateWin(showFeedback = false) {
+      const raw = document.getElementById('numberInput').value;
+      const digits = getUniqueDigits(raw);
+      const n = digits.length;
+
+      // Update unique digits hint
+      document.getElementById('uniqueDigitsDisplay').textContent = n > 0 ? digits.join(', ') : '-';
+      document.getElementById('uniqueCountDisplay').textContent = n;
+
+      // 1. 2 ตัวปกติ (Ordered pairs i < j)
+      const twoNormal = [];
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          twoNormal.push(`${digits[i]}${digits[j]}`);
+        }
+      }
+
+      // 2. 2 ตัวรวมเบิ้ล (2 ตัวปกติ + dd for each digit)
+      const twoDouble = [...twoNormal];
+      for (let i = 0; i < n; i++) {
+        twoDouble.push(`${digits[i]}${digits[i]}`);
+      }
+
+      // 3. 3 ตัวปกติ (Ordered triples i < j < k)
+      const threeNormal = [];
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          for (let k = j + 1; k < n; k++) {
+            threeNormal.push(`${digits[i]}${digits[j]}${digits[k]}`);
+          }
+        }
+      }
+
+      // 4. 3 ตัวปกติรวมตอง (3 ตัวปกติ + ddd for each digit)
+      const threeTriple = [...threeNormal];
+      for (let i = 0; i < n; i++) {
+        threeTriple.push(`${digits[i]}${digits[i]}${digits[i]}`);
+      }
+
+      // 5. 3 ตัวรวมหาม (All non-decreasing triples i <= j <= k EXCEPT i === j === k)
+      // Matches exact order in screenshot: 115, 117, 119, 110, 155, 157...
+      const threeHam = [];
+      for (let i = 0; i < n; i++) {
+        for (let j = i; j < n; j++) {
+          for (let k = j; k < n; k++) {
+            if (!(i === j && j === k)) {
+              threeHam.push(`${digits[i]}${digits[j]}${digits[k]}`);
+            }
+          }
+        }
+      }
+
+      // 6. 3 ตัวรวมหามตอง (3 ตัวรวมหาม + ddd for each digit)
+      const threeHamTriple = [...threeHam];
+      for (let i = 0; i < n; i++) {
+        threeHamTriple.push(`${digits[i]}${digits[i]}${digits[i]}`);
+      }
+
+      // Save state
+      currentResults['2normal'] = twoNormal;
+      currentResults['2double'] = twoDouble;
+      currentResults['3normal'] = threeNormal;
+      currentResults['3triple'] = threeTriple;
+      currentResults['3ham'] = threeHam;
+      currentResults['3hamtriple'] = threeHamTriple;
+
+      // Render all 6 cards
+      renderNumberList('2normal', twoNormal);
+      renderNumberList('2double', twoDouble);
+      renderNumberList('3normal', threeNormal);
+      renderNumberList('3triple', threeTriple);
+      renderNumberList('3ham', threeHam);
+      renderNumberList('3hamtriple', threeHamTriple);
+
+      if (showFeedback) {
+        if (n === 0) {
+          showToast('กรุณาใส่ตัวเลขอย่างน้อย 1 ตัวก่อนนะ 😈', '⚠️');
+        } else {
+          playPopSound(820);
+          showToast(`วินเลขเรียบร้อย! (${digits.join('')}) 💀💜`, '✨');
+        }
+      }
+    }
+
+    function renderNumberList(key, arr) {
+      const container = document.getElementById(`list-${key}`);
+      const countEl = document.getElementById(`count-${key}`);
+      countEl.textContent = `${arr.length} ชุด`;
+
+      if (arr.length === 0) {
+        container.innerHTML = `<span class="text-xs opacity-50 py-2">รอใส่ตัวเลขเพื่อคำนวณ...</span>`;
+        return;
+      }
+
+      container.innerHTML = arr
+        .map(num => `<span class="num-chip">${num}</span>`)
+        .join('');
+    }
+
+    function clearInput() {
+      const input = document.getElementById('numberInput');
+      input.value = '';
+      input.focus();
+      calculateWin(false);
+      playPopSound(480);
+      showToast('ล้างข้อมูลเรียบร้อยแล้ว 🧹', '💜');
+    }
+
+    function resetSample() {
+      const input = document.getElementById('numberInput');
+      input.value = '15790';
+      calculateWin(false);
+      playPopSound(740);
+    }
+
+    /* -----------------------------------------
+       CLIPBOARD COPY HANDLER (iFrame Safe)
+       ----------------------------------------- */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    function getFormattedString(arr) {
+      const sepVal = document.getElementById('copySeparator').value;
+      const actualSep = sepVal === '\\n' ? '\n' : sepVal;
+      return arr.join(actualSep);
+    }
+
+    function animateButtonCopied(btn) {
+      if (!btn) return;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'คัดลอกแล้ว ✓';
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+      }, 1200);
+    }
+
+    function copyCategory(key, btn) {
+      const list = currentResults[key];
+      if (!list || list.length === 0) {
+        showToast('ยังไม่มีชุดเลขให้คัดลอก กรุณากรอกเลขก่อน!', '⚠️');
+        return;
+      }
+      copyTextToClipboard(getFormattedString(list));
+      playPopSound(880);
+      animateButtonCopied(btn);
+      showToast(`คัดลอก "${categoryNames[key]}" (${list.length} ชุด) แล้ว!`, '💜');
+    }
+
+    function copyQuickPreset(presetKey, btn) {
+      const list = quickPresets[presetKey];
+      if (!list) return;
+      copyTextToClipboard(getFormattedString(list));
+      playPopSound(880);
+      animateButtonCopied(btn);
+      showToast(`คัดลอก "${presetNames[presetKey]}" เรียบร้อย!`, '💀');
+    }
+
+    /* -----------------------------------------
+       THEME TOGGLE (Dark Kuromi / Pastel Kuromi)
+       ----------------------------------------- */
+    function toggleTheme() {
+      document.body.classList.toggle('pastel-mode');
+      const isPastel = document.body.classList.contains('pastel-mode');
+      document.getElementById('themeIcon').textContent = isPastel ? '🌸' : '🌙';
+      document.getElementById('themeLabel').textContent = isPastel ? 'Pastel Kuromi' : 'Dark Kuromi';
+      playPopSound(isPastel ? 860 : 520);
+    }
+
+    // Initialize default sample '15790' on load
+    window.onload = function () {
+      calculateWin(false);
+    };
+  </script>
+</body>
+</html>
