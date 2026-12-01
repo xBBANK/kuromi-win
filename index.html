@@ -222,9 +222,156 @@
       50% { transform: translateY(-10px) rotate(6deg); }
     }
     .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    /* =========================================
+       WALKING KUROMI & FRIENDS MASCOT ANIMATIONS
+       ========================================= */
+    @keyframes kuromiWaddle {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      25% { transform: translateY(-6px) rotate(0deg); }
+      50% { transform: translateY(0px) rotate(3deg); }
+      75% { transform: translateY(-6px) rotate(0deg); }
+    }
+
+    @keyframes mascotPickedWiggle {
+      0%, 100% { transform: rotate(-10deg) scale(1.08); }
+      50% { transform: rotate(10deg) scale(1.08); }
+    }
+
+    @keyframes mascotSleepBreathing {
+      0%, 100% { transform: scaleY(0.95) scaleX(1.04) translateY(2px); }
+      50% { transform: scaleY(1.02) scaleX(0.98) translateY(0px); }
+    }
+
+    @keyframes mascotHappyDance {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1.03); }
+      25% { transform: translateY(-9px) rotate(0deg) scale(0.97, 1.06); }
+      50% { transform: translateY(0) rotate(6deg) scale(1.03); }
+      75% { transform: translateY(-9px) rotate(0deg) scale(0.97, 1.06); }
+    }
+
+    @keyframes mascotIdleLook {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(0.97) translateY(1.5px); }
+    }
+
+    @keyframes floatZzz {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translate(14px, -34px) scale(1.25); }
+    }
+
+    @keyframes kuromiJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(-28px) scale(0.95, 1.08); }
+      60% { transform: translateY(0) scale(1.08, 0.92); }
+      80% { transform: translateY(-8px) scale(0.98, 1.02); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    @keyframes legSwingLeft {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes legSwingRight {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes popHeart {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -55px) scale(1.35); }
+    }
+
+    .kuromi-walk-body {
+      animation: kuromiWaddle 0.65s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .mascot-state-idle {
+      animation: mascotIdleLook 1.8s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .mascot-state-sleep {
+      animation: mascotSleepBreathing 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .mascot-state-dance {
+      animation: mascotHappyDance 0.55s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .mascot-state-air {
+      animation: none !important;
+      transform-origin: bottom center;
+    }
+
+    .mascot-state-idle .kuromi-leg-l,
+    .mascot-state-idle .kuromi-leg-r,
+    .mascot-state-sleep .kuromi-leg-l,
+    .mascot-state-sleep .kuromi-leg-r,
+    .mascot-state-air .kuromi-leg-l,
+    .mascot-state-air .kuromi-leg-r {
+      animation: none !important;
+      transform: rotate(0deg);
+    }
+
+    .mascot-picked {
+      animation: mascotPickedWiggle 0.34s ease-in-out infinite !important;
+      transform-origin: top center;
+      filter: drop-shadow(0 16px 20px rgba(255, 105, 180, 0.7));
+    }
+
+    .kuromi-jumping {
+      animation: kuromiJump 0.55s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
+    }
+
+    .kuromi-leg-l {
+      transform-origin: 42px 76px;
+      animation: legSwingLeft 0.65s ease-in-out infinite;
+    }
+
+    .kuromi-leg-r {
+      transform-origin: 58px 76px;
+      animation: legSwingRight 0.65s ease-in-out infinite;
+    }
+
+    .mascot-walker-item {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: left, bottom, transform;
+    }
+
+    .zzz-bubble {
+      position: absolute;
+      right: 10px;
+      top: -6px;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #e0aaff;
+      text-shadow: 0 2px 6px rgba(157, 78, 221, 0.9);
+      animation: floatZzz 1.8s ease-out forwards;
+    }
+
+    .heart-burst {
+      position: absolute;
+      left: 50%;
+      top: -8px;
+      pointer-events: none;
+      animation: popHeart 0.95s ease-out forwards;
+      font-size: 1.25rem;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-pink-500 selection:text-white">
+
+  <!-- Seasonal Weather Canvas (Snow, Sakura, Autumn, Summer Starlight) -->
+  <canvas id="seasonCanvas" class="fixed inset-0 pointer-events-none z-20 w-full h-full"></canvas>
 
   <!-- Subtle Background Kuromi Decorations -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
@@ -246,14 +393,26 @@
        TOP HEADER BAR (Kuromi Mascot + WINSUDHOD)
        ========================================= -->
   <header class="header-bar sticky top-0 z-30 w-full py-3 px-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <!-- Left Spacer for Centered Logo on Desktop -->
-      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#e0aaff]">
-        <span class="px-2.5 py-1 rounded-full bg-[#9d4edd]/20 border border-[#9d4edd]/50">💜 Kuromi Edition</span>
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Season / Weather Selector & Toggle -->
+      <div class="flex items-center gap-1.5 order-2 sm:order-1">
+        <button onclick="toggleSeasonPower()" id="seasonToggleBtn" title="เปิด/ปิดเอฟเฟกต์ฤดูกาล" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-white border border-[#9d4edd] hover:border-[#ff69b4] transition flex items-center gap-1 cursor-pointer">
+          <span id="seasonPowerIcon">❄️</span>
+          <span class="hidden md:inline">เอฟเฟกต์:</span>
+          <span id="seasonPowerText" class="text-[#ff69b4]">เปิด</span>
+        </button>
+
+        <select id="seasonSelect" onchange="changeSeason(this.value)" aria-label="เลือกฤดูกาล" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-[#e0aaff] border border-[#9d4edd] hover:border-[#ff69b4] focus:outline-none focus:border-[#ff69b4] cursor-pointer">
+          <option value="winter">❄️ ฤดูหนาว (หิมะตก)</option>
+          <option value="spring">🌸 ฤดูใบไม้ผลิ (ซากุระ)</option>
+          <option value="autumn">🍁 ฤดูใบไม้ร่วง (ใบไม้)</option>
+          <option value="summer">✨ ฤดูร้อน (แสงดาว)</option>
+          <option value="off">🚫 ปิดเอฟเฟกต์</option>
+        </select>
       </div>
 
       <!-- Center Brand Logo (Matches Screenshot Top Center) -->
-      <a href="#" onclick="resetSample(); return false;" class="flex items-center gap-2.5 mx-auto sm:mx-0 group">
+      <a href="#" onclick="resetSample(); return false;" class="flex items-center gap-2.5 order-1 sm:order-2 mx-auto sm:mx-0 group">
         <!-- Custom SVG Kuromi Jester Skull Badge -->
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9d4edd] to-[#ff4da6] p-0.5 shadow-[0_0_15px_rgba(255,105,180,0.55)] group-hover:scale-105 transition">
           <div class="w-full h-full bg-[#161022] rounded-[10px] flex items-center justify-center">
@@ -278,14 +437,28 @@
           <span class="font-kuromi text-2xl sm:text-3xl font-bold tracking-wider bg-gradient-to-r from-[#e0aaff] via-[#ff69b4] to-[#9d4edd] bg-clip-text text-transparent drop-shadow">
             WINSUDHOD
           </span>
+          <span class="text-[10px] tracking-widest uppercase text-[#d8b4fe] font-semibold">
+            Kuromi Edition 💀💜
+          </span>
         </div>
       </a>
 
-      <!-- Right Theme Toggle Button -->
-      <div class="flex items-center gap-2">
+      <!-- Right: Walking Squad Controls & Theme Toggle Button -->
+      <div class="flex items-center gap-1.5 order-3">
+        <button onclick="recallAllMascots()" title="เรียกน้องๆ กลับมารวมตัวที่พื้น" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-[#e0aaff] border border-[#9d4edd] hover:border-[#ff69b4] transition flex items-center gap-1 cursor-pointer">
+          <span>🧲</span>
+          <span class="hidden lg:inline">เรียกน้องกลับพื้น</span>
+        </button>
+
+        <button onclick="toggleWalkingKuromi()" id="walkerToggleBtn" title="เปิด/ปิดแก๊งคุโรมิและเพื่อนๆ" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-[#e0aaff] border border-[#9d4edd] hover:border-[#ff69b4] transition flex items-center gap-1 cursor-pointer">
+          <span>😈</span>
+          <span class="hidden md:inline">แก๊งน้องๆ:</span>
+          <span id="walkerStatusText" class="text-[#ff69b4]">เดินเล่น</span>
+        </button>
+
         <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#261d3a] text-white border border-[#9d4edd] hover:border-[#ff69b4] transition flex items-center gap-1.5 cursor-pointer">
           <span id="themeIcon">🌙</span>
-          <span id="themeLabel" class="hidden xs:inline">Dark Kuromi</span>
+          <span id="themeLabel" class="hidden sm:inline">Dark Kuromi</span>
         </button>
       </div>
     </div>
@@ -294,20 +467,47 @@
   <!-- =========================================
        MAIN CONTENT AREA
        ========================================= -->
-  <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-4 pt-6 pb-28 flex-1">
 
-    <!-- 1. INPUT BOX SECTION (Matches Top Centered Box in Screenshot) -->
-    <section class="max-w-2xl mx-auto">
-      <div class="kuromi-panel p-4 sm:p-6">
-        <div class="flex items-center justify-between mb-2.5 text-xs sm:text-sm">
-          <span class="font-semibold text-[#e0aaff] flex items-center gap-1.5">
+    <!-- TOP INPUT PANEL (Matches Screenshot Box) -->
+    <section class="max-w-2xl mx-auto mb-8">
+      <div class="kuromi-panel p-4 sm:p-5">
+        <div class="relative mb-3.5">
+          <input
+            id="numberInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="10"
+            value="15790"
+            oninput="handleNumberInput(this)"
+            placeholder="กรอกตัวเลขวิน เช่น 15790"
+            aria-label="กรอกตัวเลขสำหรับวินเลข"
+            class="digit-input w-full py-3.5 px-4 text-center text-2xl sm:text-3xl font-bold tracking-[0.2em]"
+          />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-lg pointer-events-none opacity-80">💀</span>
+        </div>
+
+        <!-- Two Action Buttons: ล้างข้อมูล & วินเลขสุดโหด -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="clearInput()" class="btn-kuromi-secondary py-2.5 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+            <span>🧹</span>
+            <span>ล้างข้อมูล</span>
+          </button>
+          <button onclick="calculateWin(true)" class="btn-kuromi-primary py-2.5 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
             <span>😈</span>
-            <span>ใส่เลขที่ต้องการวิน (0-9)</span>
-          </span>
-          <!-- Copy Separator Selector -->
+            <span>วินเลขสุดโหด</span>
+          </button>
+        </div>
+
+        <!-- Helper Row: Unique digits & Separator Option -->
+        <div class="mt-3 pt-2.5 border-t border-[#9d4edd]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#d8b4fe]">
+          <div>
+            เลขที่นำมาวิน (<span id="uniqueCountDisplay" class="font-bold text-[#ff69b4]">5</span> ตัว):
+            <span id="uniqueDigitsDisplay" class="font-bold text-white ml-1">1, 5, 7, 9, 0</span>
+          </div>
           <div class="flex items-center gap-1.5">
-            <span class="opacity-75 text-xs">รูปแบบคัดลอก:</span>
-            <select id="copySeparator" class="bg-[#261d3a] text-white text-xs font-semibold px-2 py-1 rounded-lg border border-[#9d4edd] focus:outline-none focus:border-[#ff69b4]">
+            <label for="copySeparator" class="opacity-80">ตัวคั่นคัดลอก:</label>
+            <select id="copySeparator" class="bg-[#211932] text-white border border-[#9d4edd] rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-[#ff69b4] cursor-pointer">
               <option value=" ">เว้นวรรค (15 17)</option>
               <option value=", ">ลูกน้ำ (15, 17)</option>
               <option value="-">ขีดกลาง (15-17)</option>
@@ -315,218 +515,187 @@
             </select>
           </div>
         </div>
-
-        <!-- Large Centered Input Field -->
-        <div class="relative mb-3.5">
-          <input
-            type="text"
-            id="numberInput"
-            inputmode="numeric"
-            maxlength="10"
-            value="15790"
-            placeholder="กรอกเลขเช่น 15790"
-            oninput="handleNumberInput(this)"
-            onkeydown="if(event.key==='Enter') calculateWin()"
-            class="digit-input w-full py-3.5 sm:py-4 px-4 text-center font-kuromi text-2xl sm:text-3xl font-bold tracking-[0.18em]"
-          />
-          <div id="uniqueHint" class="text-center text-[11px] mt-1.5 text-[#d8b4fe] opacity-85">
-            เลขเด่นที่ใช้คำนวณ: <span id="uniqueDigitsDisplay" class="font-bold text-[#ff69b4]">1, 5, 7, 9, 0</span> (<span id="uniqueCountDisplay">5</span> ตัว)
-          </div>
-        </div>
-
-        <!-- Two Action Buttons: ล้างข้อมูล & วินเลขสุดโหด -->
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="clearInput()" class="btn-kuromi-secondary py-2.5 sm:py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-1.5">
-            <span>🧹</span>
-            <span>ล้างข้อมูล</span>
-          </button>
-          <button onclick="calculateWin(true)" class="btn-kuromi-primary py-2.5 sm:py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-1.5">
-            <span>💀</span>
-            <span>วินเลขสุดโหด</span>
-          </button>
-        </div>
       </div>
     </section>
 
-    <!-- 2. MAIN 6-CARD RESULT GRID (3 Columns Matching Screenshot Layout) -->
-    <section aria-label="ผลลัพธ์การวินเลข">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-start">
+    <!-- =========================================
+         3-COLUMN GENERATED RESULTS GRID (6 CARDS)
+         ========================================= -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-start">
 
-        <!-- COLUMN 1: 2 ตัวปกติ & 2 ตัวรวมเบิ้ล -->
-        <div class="space-y-4 sm:space-y-5">
-          <!-- Card 1: 2 ตัวปกติ -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">2 ตัว</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">2 ตัวปกติ</h2>
-              <span id="count-2normal" class="text-xs font-bold text-[#d8b4fe]">10 ชุด</span>
-            </div>
-            <button onclick="copyCategory('2normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอก
-            </button>
-            <div id="list-2normal" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+      <!-- COLUMN 1: 2 ตัวปกติ & 2 ตัวรวมเบิ้ล -->
+      <div class="flex flex-col gap-4 sm:gap-5">
+        <!-- Card 1: 2 ตัวปกติ -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">2 ตัวปกติ</h2>
+            <span id="count-2normal" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
           </div>
-
-          <!-- Card 2: 2 ตัวรวมเบิ้ล -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">เบิ้ล</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">2 ตัวรวมเบิ้ล</h2>
-              <span id="count-2double" class="text-xs font-bold text-[#d8b4fe]">15 ชุด</span>
-            </div>
-            <button onclick="copyCategory('2double', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอก
-            </button>
-            <div id="list-2double" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
-          </div>
+          <button onclick="copyCategory('2normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอก
+          </button>
+          <div id="list-2normal" class="flex flex-wrap justify-center gap-1.5"></div>
         </div>
 
-        <!-- COLUMN 2: 3 ตัวปกติ & 3 ตัวปกติรวมตอง -->
-        <div class="space-y-4 sm:space-y-5">
-          <!-- Card 3: 3 ตัวปกติ -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">3 ตัว</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวปกติ</h2>
-              <span id="count-3normal" class="text-xs font-bold text-[#d8b4fe]">10 ชุด</span>
-            </div>
-            <button onclick="copyCategory('3normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอก
-            </button>
-            <div id="list-3normal" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
+        <!-- Card 2: 2 ตัวรวมเบิ้ล -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">2 ตัวรวมเบิ้ล</h2>
+            <span id="count-2double" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
           </div>
-
-          <!-- Card 4: 3 ตัวปกติรวมตอง -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">ตอง</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวปกติรวมตอง</h2>
-              <span id="count-3triple" class="text-xs font-bold text-[#d8b4fe]">15 ชุด</span>
-            </div>
-            <button onclick="copyCategory('3triple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอก
-            </button>
-            <div id="list-3triple" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
-          </div>
+          <button onclick="copyCategory('2double', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอก
+          </button>
+          <div id="list-2double" class="flex flex-wrap justify-center gap-1.5"></div>
         </div>
-
-        <!-- COLUMN 3: 3 ตัวรวมหาม & 3 ตัวรวมหามตอง -->
-        <div class="space-y-4 sm:space-y-5">
-          <!-- Card 5: 3 ตัวรวมหาม -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#9d4edd]/20 text-[#e0aaff]">หาม</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวรวมหาม</h2>
-              <span id="count-3ham" class="text-xs font-bold text-[#d8b4fe]">30 ชุด</span>
-            </div>
-            <button onclick="copyCategory('3ham', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอก
-            </button>
-            <div id="list-3ham" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
-          </div>
-
-          <!-- Card 6: 3 ตัวรวมหามตอง -->
-          <div class="result-card p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#ff69b4]/20 text-[#ff69b4]">ชุดใหญ่</span>
-              <h2 class="text-base sm:text-lg font-bold text-[#ff69b4] text-center flex-1">3 ตัวรวมหามตอง</h2>
-              <span id="count-3hamtriple" class="text-xs font-bold text-[#d8b4fe]">35 ชุด</span>
-            </div>
-            <button onclick="copyCategory('3hamtriple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
-              คัดลอกชุดใหญ่
-            </button>
-            <div id="list-3hamtriple" class="flex flex-wrap justify-center gap-1.5 min-h-[2.5rem]"></div>
-          </div>
-        </div>
-
       </div>
+
+      <!-- COLUMN 2: 3 ตัวปกติ & 3 ตัวปกติรวมตอง -->
+      <div class="flex flex-col gap-4 sm:gap-5">
+        <!-- Card 3: 3 ตัวปกติ -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวปกติ</h2>
+            <span id="count-3normal" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">10 ชุด</span>
+          </div>
+          <button onclick="copyCategory('3normal', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอก
+          </button>
+          <div id="list-3normal" class="flex flex-wrap justify-center gap-1.5"></div>
+        </div>
+
+        <!-- Card 4: 3 ตัวปกติรวมตอง -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวปกติรวมตอง</h2>
+            <span id="count-3triple" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">15 ชุด</span>
+          </div>
+          <button onclick="copyCategory('3triple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอก
+          </button>
+          <div id="list-3triple" class="flex flex-wrap justify-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: 3 ตัวรวมหาม & 3 ตัวรวมหามตอง -->
+      <div class="flex flex-col gap-4 sm:gap-5">
+        <!-- Card 5: 3 ตัวรวมหาม -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวรวมหาม</h2>
+            <span id="count-3ham" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">30 ชุด</span>
+          </div>
+          <button onclick="copyCategory('3ham', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอก
+          </button>
+          <div id="list-3ham" class="flex flex-wrap justify-center gap-1.5"></div>
+        </div>
+
+        <!-- Card 6: 3 ตัวรวมหามตอง -->
+        <div class="result-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs opacity-0 select-none">0 ชุด</span>
+            <h2 class="text-base font-bold text-[#ff69b4] tracking-wide">3 ตัวรวมหามตอง</h2>
+            <span id="count-3hamtriple" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#261d3a] text-[#d8b4fe] border border-[#9d4edd]/40">35 ชุด</span>
+          </div>
+          <button onclick="copyCategory('3hamtriple', this)" class="btn-kuromi-primary w-full py-2 text-sm mb-3.5">
+            คัดลอกชุดใหญ่
+          </button>
+          <div id="list-3hamtriple" class="flex flex-wrap justify-center gap-1.5"></div>
+        </div>
+      </div>
+
     </section>
 
-    <!-- 3. QUICK COPY PRESETS SECTION (Matches Bottom Section in Screenshot) -->
-    <section class="pt-4 border-t border-[#9d4edd]/40">
-      <div class="text-center mb-5">
-        <h2 class="text-lg sm:text-xl font-bold text-[#ff69b4] inline-flex items-center gap-2">
-          <span>🎀</span>
-          <span>ชุดเลขด่วน (Quick Copy)</span>
-          <span>💀</span>
-        </h2>
-      </div>
+    <!-- DIVIDER LINE -->
+    <div class="my-9 border-t border-[#9d4edd]/35"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <!-- Quick 1: เลขพี่น้อง (20 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+    <!-- =========================================
+         QUICK COPY PRESETS SECTION (ชุดเลขด่วน)
+         ========================================= -->
+    <section>
+      <h2 class="text-center text-lg sm:text-xl font-bold text-[#ff69b4] mb-5 tracking-wide">
+        ชุดเลขด่วน (Quick Copy) 💀🎀
+      </h2>
+
+      <!-- Top Row of Quick Copy (4 Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-3.5">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เลขพี่น้อง</div>
             <div class="text-xs text-[#d8b4fe]">20 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('siblings', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('siblings', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
 
-        <!-- Quick 2: 10 แต้ม (12 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">10 แต้ม</div>
             <div class="text-xs text-[#d8b4fe]">12 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('tenPoints', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('tenPoints', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
 
-        <!-- Quick 3: เบิ้ลหน้า (90 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เบิ้ลหน้า</div>
             <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('frontDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('frontDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
 
-        <!-- Quick 4: เบิ้ลหลัง (90 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เบิ้ลหลัง</div>
             <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('backDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('backDouble', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
+      </div>
 
-        <!-- Quick 5: 3 ตัวหาม (90 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+      <!-- Bottom Row of Quick Copy (2 Cards + Wide Execution Set Card) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">3 ตัวหาม</div>
             <div class="text-xs text-[#d8b4fe]">90 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('sandwich', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('sandwich', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
 
-        <!-- Quick 6: เลขเรียง (10 ชุด) -->
-        <div class="result-card p-4 flex items-center justify-between gap-2">
+        <div class="result-card px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-sm sm:text-base">เลขเรียง</div>
             <div class="text-xs text-[#d8b4fe]">10 ชุด</div>
           </div>
-          <button onclick="copyQuickPreset('straight', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm">
+          <button onclick="copyQuickPreset('straight', this)" class="btn-quick-copy px-4 py-1.5 text-xs sm:text-sm shrink-0">
             คัดลอก
           </button>
         </div>
 
-        <!-- Quick 7: ชุดประหาร ชุดใหญ่ 270 ชุด (Spans 2 columns on desktop like screenshot) -->
-        <div class="result-card p-4 sm:col-span-2 border-[#ff69b4] bg-gradient-to-r from-[#241638] to-[#181224] flex items-center justify-between gap-3">
+        <!-- Wide Execution Set Card (2 Columns Wide on Desktop) -->
+        <div class="result-card sm:col-span-2 px-4 py-3.5 flex items-center justify-between gap-3 border-[#ff69b4] bg-gradient-to-r from-[#1f1530] to-[#2c193d]">
           <div>
             <div class="font-bold text-sm sm:text-base text-[#ff69b4] flex items-center gap-1.5">
               <span>💀</span>
               <span>ชุดประหาร</span>
             </div>
-            <div class="text-xs text-[#e0aaff]">ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + 3 ตัวหาม)</div>
+            <div class="text-xs text-[#e0aaff]">ชุดใหญ่ 270 ชุด (เบิ้ลหน้า + เบิ้ลหลัง + หาม)</div>
           </div>
           <button onclick="copyQuickPreset('execution270', this)" class="btn-kuromi-primary px-4 py-2 text-xs sm:text-sm shrink-0">
             คัดลอกชุดใหญ่
@@ -538,9 +707,17 @@
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 text-center py-5 text-xs opacity-75 border-t border-[#9d4edd]/20 mt-8">
-    <p>💜 <span class="font-kuromi font-bold text-[#ff69b4]">WINSUDHOD</span> • Kuromi Gothic Cute Edition 💀</p>
+  <footer class="relative z-10 text-center py-4 pb-24 text-xs text-[#d8b4fe]/70 border-t border-[#9d4edd]/20">
+    💀 WINSUDHOD — Kuromi Edition • หยิบตัวคุโรมิและเพื่อนๆ ด้านล่างเล่นได้ทั่วหน้าจอ 💜
   </footer>
+
+  <!-- =========================================
+       WALKING KUROMI & FRIENDS PLAYGROUND LAYER
+       ========================================= -->
+  <div id="walkingKuromiLayer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden">
+    <!-- Dynamic Mascot Characters Container -->
+    <div id="mascotSquadContainer" class="relative w-full h-full"></div>
+  </div>
 
   <!-- =========================================
        JAVASCRIPT: WIN NUMBER ENGINE & COPY SYSTEM
@@ -868,9 +1045,979 @@
       playPopSound(isPastel ? 860 : 520);
     }
 
-    // Initialize default sample '15790' on load
+    /* =========================================
+       SEASONAL WEATHER PARTICLE ENGINE
+       ========================================= */
+    let currentSeason = 'winter';
+    let lastActiveSeason = 'winter';
+    let seasonParticles = [];
+    const seasonCanvas = document.getElementById('seasonCanvas');
+    const sCtx = seasonCanvas ? seasonCanvas.getContext('2d') : null;
+
+    function resizeSeasonCanvas() {
+      if (!seasonCanvas) return;
+      seasonCanvas.width = window.innerWidth;
+      seasonCanvas.height = window.innerHeight;
+    }
+
+    function createSeasonParticle(season, randomY = true) {
+      const w = seasonCanvas.width || window.innerWidth;
+      const h = seasonCanvas.height || window.innerHeight;
+      const x = Math.random() * w;
+      const y = randomY ? Math.random() * h : -20;
+
+      if (season === 'winter') {
+        return {
+          x, y,
+          size: 2.5 + Math.random() * 4.5,
+          speedY: 0.7 + Math.random() * 1.4,
+          speedX: (Math.random() - 0.5) * 0.6,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.015 + Math.random() * 0.02,
+          alpha: 0.45 + Math.random() * 0.5,
+          isCross: Math.random() > 0.65
+        };
+      } else if (season === 'spring') {
+        const sakuraColors = ['#ffb7d5', '#ff85c0', '#f3c4fb', '#ffc8dd'];
+        return {
+          x, y,
+          size: 6 + Math.random() * 6,
+          speedY: 0.8 + Math.random() * 1.3,
+          speedX: 0.4 + Math.random() * 0.9,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 3,
+          wobble: Math.random() * Math.PI * 2,
+          color: sakuraColors[Math.floor(Math.random() * sakuraColors.length)],
+          alpha: 0.65 + Math.random() * 0.35
+        };
+      } else if (season === 'autumn') {
+        const autumnColors = ['#ff7b54', '#ffb26b', '#ff5d8f', '#c77dff'];
+        return {
+          x, y,
+          size: 7 + Math.random() * 6,
+          speedY: 0.9 + Math.random() * 1.5,
+          speedX: (Math.random() - 0.3) * 1.1,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 3.5,
+          wobble: Math.random() * Math.PI * 2,
+          color: autumnColors[Math.floor(Math.random() * autumnColors.length)],
+          alpha: 0.7 + Math.random() * 0.3
+        };
+      } else {
+        // Summer Starlight / Kuromi Fireflies
+        const starColors = ['#ff69b4', '#e0aaff', '#ffd166', '#c77dff'];
+        return {
+          x,
+          y: Math.random() * h,
+          size: 2.5 + Math.random() * 3.5,
+          speedY: -0.25 - Math.random() * 0.5,
+          speedX: (Math.random() - 0.5) * 0.5,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.04 + Math.random() * 0.04,
+          color: starColors[Math.floor(Math.random() * starColors.length)]
+        };
+      }
+    }
+
+    function initSeasonParticles() {
+      seasonParticles = [];
+      if (currentSeason === 'off') return;
+      const count = window.innerWidth < 640 ? 34 : 58;
+      for (let i = 0; i < count; i++) {
+        seasonParticles.push(createSeasonParticle(currentSeason, true));
+      }
+    }
+
+    function changeSeason(seasonVal) {
+      currentSeason = seasonVal;
+      if (seasonVal !== 'off') {
+        lastActiveSeason = seasonVal;
+      }
+
+      const powerIcon = document.getElementById('seasonPowerIcon');
+      const powerText = document.getElementById('seasonPowerText');
+      const scarf = document.getElementById('kuromiWinterScarf');
+
+      const iconMap = {
+        winter: '❄️',
+        spring: '🌸',
+        autumn: '🍁',
+        summer: '✨',
+        off: '🚫'
+      };
+
+      const labelMap = {
+        winter: 'ฤดูหนาว (หิมะตก) ❄️',
+        spring: 'ฤดูใบไม้ผลิ (ซากุระ) 🌸',
+        autumn: 'ฤดูใบไม้ร่วง (ใบไม้) 🍁',
+        summer: 'ฤดูร้อน (แสงดาว) ✨',
+        off: 'ปิดเอฟเฟกต์พื้นหลัง 🚫'
+      };
+
+      powerIcon.textContent = iconMap[seasonVal] || '❄️';
+      powerText.textContent = seasonVal === 'off' ? 'ปิด' : 'เปิด';
+
+      // Show cute pink scarf on Kuromi during Winter
+      if (scarf) {
+        scarf.style.display = seasonVal === 'winter' ? 'block' : 'none';
+      }
+
+      initSeasonParticles();
+      playPopSound(seasonVal === 'off' ? 460 : 780);
+      showToast(`เปลี่ยนบรรยากาศเป็น: ${labelMap[seasonVal]}`, iconMap[seasonVal]);
+    }
+
+    function toggleSeasonPower() {
+      const select = document.getElementById('seasonSelect');
+      if (currentSeason === 'off') {
+        select.value = lastActiveSeason || 'winter';
+        changeSeason(select.value);
+      } else {
+        select.value = 'off';
+        changeSeason('off');
+      }
+    }
+
+    function renderSeasonLoop() {
+      if (sCtx && seasonCanvas) {
+        sCtx.clearRect(0, 0, seasonCanvas.width, seasonCanvas.height);
+
+        if (currentSeason !== 'off') {
+          const w = seasonCanvas.width;
+          const h = seasonCanvas.height;
+
+          for (let i = 0; i < seasonParticles.length; i++) {
+            const p = seasonParticles[i];
+
+            if (currentSeason === 'winter') {
+              p.wobble += p.wobbleSpeed;
+              p.x += p.speedX + Math.sin(p.wobble) * 0.45;
+              p.y += p.speedY;
+
+              sCtx.save();
+              sCtx.globalAlpha = p.alpha;
+              sCtx.fillStyle = '#ffffff';
+              sCtx.strokeStyle = '#e0aaff';
+              sCtx.shadowColor = '#ffffff';
+              sCtx.shadowBlur = 6;
+
+              if (p.isCross) {
+                sCtx.lineWidth = 1.4;
+                sCtx.beginPath();
+                sCtx.moveTo(p.x - p.size, p.y);
+                sCtx.lineTo(p.x + p.size, p.y);
+                sCtx.moveTo(p.x, p.y - p.size);
+                sCtx.lineTo(p.x, p.y + p.size);
+                sCtx.stroke();
+              } else {
+                sCtx.beginPath();
+                sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                sCtx.fill();
+              }
+              sCtx.restore();
+
+              if (p.y > h + 15) seasonParticles[i] = createSeasonParticle('winter', false);
+            } else if (currentSeason === 'spring' || currentSeason === 'autumn') {
+              p.wobble += 0.025;
+              p.rotation += p.rotSpeed;
+              p.x += p.speedX + Math.sin(p.wobble) * 0.7;
+              p.y += p.speedY;
+
+              sCtx.save();
+              sCtx.translate(p.x, p.y);
+              sCtx.rotate((p.rotation * Math.PI) / 180);
+              sCtx.globalAlpha = p.alpha;
+              sCtx.fillStyle = p.color;
+
+              // Draw cute petal / leaf shape
+              sCtx.beginPath();
+              sCtx.moveTo(0, -p.size);
+              sCtx.quadraticCurveTo(p.size, -p.size * 0.3, 0, p.size);
+              sCtx.quadraticCurveTo(-p.size, -p.size * 0.3, 0, -p.size);
+              sCtx.fill();
+              sCtx.restore();
+
+              if (p.y > h + 20 || p.x > w + 25) {
+                seasonParticles[i] = createSeasonParticle(currentSeason, false);
+              }
+            } else if (currentSeason === 'summer') {
+              p.pulse += p.pulseSpeed;
+              p.x += p.speedX;
+              p.y += p.speedY;
+              if (p.y < -15) p.y = h + 15;
+              if (p.x < -15) p.x = w + 15;
+              if (p.x > w + 15) p.x = -15;
+
+              const glowAlpha = 0.25 + ((Math.sin(p.pulse) + 1) / 2) * 0.75;
+              sCtx.save();
+              sCtx.globalAlpha = glowAlpha;
+              sCtx.fillStyle = p.color;
+              sCtx.shadowColor = p.color;
+              sCtx.shadowBlur = 12;
+              sCtx.beginPath();
+              sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              sCtx.fill();
+              sCtx.restore();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(renderSeasonLoop);
+    }
+
+    /* =========================================
+       WALKING KUROMI & FRIENDS INTERACTIVE SQUAD
+       (Smooth Physics + Rich Idle/Sleep/Dance States)
+       ========================================= */
+    let walkerEnabled = true;
+
+    const mascotDefinitions = [
+      {
+        id: 'kuromi',
+        name: 'Kuromi',
+        badge: '😈 คุโรมิ',
+        speed: 0.95,
+        x: 32,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        dir: 1,
+        tilt: 0,
+        state: 'walk', // 'walk' | 'idle' | 'sleep' | 'dance' | 'air'
+        stateTimer: 240,
+        zzzCooldown: 0,
+        greetCooldown: 0,
+        isDragging: false,
+        hasDragged: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        dragStartX: 0,
+        dragStartY: 0,
+        burstIcons: ['💜', '💀', '🎀', '😈', '✨'],
+        quotes: {
+          normal: [
+            'ขอให้เฮงๆ รวยๆ ปังๆ นะ! 💜💀',
+            'หยิบเค้าไปวางตรงเลขเด็ดสิ! 😈',
+            'ชุดเลขนี้สุดโหดแน่นอน! ✨',
+            'ลูบหัวคุโรมิหน่อยสิ~ 🎀💕'
+          ],
+          picked: [
+            'ว้าย! โดนอุ้มแล้ว~ 💜',
+            'พาไปวางตรงเลขเด็ดที! 😈',
+            'ลอยได้เหมือนบินเลย~ 💀✨',
+            'ฮ่าๆ จั๊กจี้นะปล่อยลงพื้นเร็ว! 🎀'
+          ],
+          sleep: [
+            'คร่อกฟี้... ฝันเห็นเลขเด็ด 3 ตัวตรง 💤💜',
+            'ง่วงจังเลย ขอคุโรมิงีบแป๊บนึงนะ~ 😴'
+          ],
+          dance: [
+            'เย้! เต้นเรียกโชคลาภหน่อย~ 💃💀',
+            'ดุ๊กดิ๊กๆ วันนี้เฮงแน่นอน! 🎶💜'
+          ],
+          idle: [
+            'หยุดพักแป๊บ... เลขไหนสวยดีนะ? 🤔💜',
+            'ยืนรับลมเย็นๆ สบายจัง~ ✨'
+          ]
+        },
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]">
+            <!-- Devil Tail -->
+            <path d="M26 74 Q10 68 14 56 L9 54 L18 49 L19 59 L15 57 Q14 66 28 71 Z" fill="#1e162b" stroke="#9d4edd" stroke-width="1.2" />
+            <!-- Legs -->
+            <g class="kuromi-leg-l">
+              <ellipse cx="42" cy="83" rx="6.5" ry="8" fill="#ffffff" stroke="#1e162b" stroke-width="2.2" />
+              <path d="M36 86 Q42 91 48 86" fill="#ff69b4" />
+            </g>
+            <g class="kuromi-leg-r">
+              <ellipse cx="58" cy="83" rx="6.5" ry="8" fill="#ffffff" stroke="#1e162b" stroke-width="2.2" />
+              <path d="M52 86 Q58 91 64 86" fill="#ff69b4" />
+            </g>
+            <!-- Body & Collar -->
+            <path d="M34 62 Q50 58 66 62 L70 79 Q50 83 30 79 Z" fill="#ffffff" stroke="#1e162b" stroke-width="2.2" />
+            <path d="M31 61 L40 69 L50 62 L60 69 L69 61 L63 57 L37 57 Z" fill="#9d4edd" stroke="#1e162b" stroke-width="1.8" />
+            <circle cx="40" cy="70" r="2.3" fill="#ff69b4" />
+            <circle cx="60" cy="70" r="2.3" fill="#ff69b4" />
+            <!-- Winter Scarf -->
+            <g id="kuromiWinterScarf">
+              <rect x="34" y="57" width="32" height="7" rx="3.5" fill="#ff69b4" stroke="#1e162b" stroke-width="1.6" />
+              <path d="M56 62 L63 75 L56 76 L51 63 Z" fill="#ff4da6" stroke="#1e162b" stroke-width="1.5" />
+            </g>
+            <!-- Arms -->
+            <ellipse cx="29" cy="68" rx="5" ry="6.5" transform="rotate(20 29 68)" fill="#ffffff" stroke="#1e162b" stroke-width="2" />
+            <ellipse cx="71" cy="68" rx="5" ry="6.5" transform="rotate(-20 71 68)" fill="#ffffff" stroke="#1e162b" stroke-width="2" />
+            <!-- Jester Ears -->
+            <path d="M31 36 L14 8 L45 24 Z" fill="#231934" stroke="#140e1f" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="13" cy="8" r="5.5" fill="#ff69b4" stroke="#140e1f" stroke-width="1.8" />
+            <path d="M69 36 L86 8 L55 24 Z" fill="#231934" stroke="#140e1f" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="87" cy="8" r="5.5" fill="#ff69b4" stroke="#140e1f" stroke-width="1.8" />
+            <!-- Hood & Skull -->
+            <ellipse cx="50" cy="40" rx="25" ry="21" fill="#231934" stroke="#140e1f" stroke-width="2.2" />
+            <ellipse cx="50" cy="27" rx="7.5" ry="5.8" fill="#ff69b4" />
+            <rect x="46" y="31" width="8" height="3.5" rx="1.5" fill="#ff69b4" />
+            <circle cx="47.5" cy="27" r="1.4" fill="#1e162b" />
+            <circle cx="52.5" cy="27" r="1.4" fill="#1e162b" />
+            <!-- Face -->
+            <path d="M31 42 Q31 33 50 35 Q69 33 69 42 Q69 57 50 57 Q31 57 31 42 Z" fill="#ffffff" />
+            <ellipse cx="40" cy="44" rx="3.2" ry="4.2" fill="#1e162b" />
+            <circle cx="41" cy="42.5" r="1.2" fill="#ffffff" />
+            <line x1="36" y1="41" x2="38.5" y2="42.5" stroke="#1e162b" stroke-width="1.6" stroke-linecap="round" />
+            <ellipse cx="60" cy="44" rx="3.2" ry="4.2" fill="#1e162b" />
+            <circle cx="61" cy="42.5" r="1.2" fill="#ffffff" />
+            <line x1="64" y1="41" x2="61.5" y2="42.5" stroke="#1e162b" stroke-width="1.6" stroke-linecap="round" />
+            <ellipse cx="35" cy="49" rx="3" ry="1.8" fill="#ff85c0" opacity="0.75" />
+            <ellipse cx="65" cy="49" rx="3" ry="1.8" fill="#ff85c0" opacity="0.75" />
+            <ellipse cx="50" cy="47.5" rx="2.2" ry="1.5" fill="#ff69b4" />
+            <path d="M45 50.5 Q50 54.5 55 50.5" fill="none" stroke="#1e162b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `
+      },
+      {
+        id: 'baku',
+        name: 'Baku',
+        badge: '🍆 บาคุ',
+        speed: 0.78,
+        x: 135,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        dir: -1,
+        tilt: 0,
+        state: 'walk',
+        stateTimer: 190,
+        zzzCooldown: 0,
+        greetCooldown: 0,
+        isDragging: false,
+        hasDragged: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        dragStartX: 0,
+        dragStartY: 0,
+        burstIcons: ['🍆', '💜', '🦇', '✨', '🎵'],
+        quotes: {
+          normal: [
+            'โซนะ~ ลูกพี่คุโรมิสุดยอด! 💜',
+            'บาคุพร้อมเสิร์ฟเลขเด็ดแล้วโซนะ! 🍆',
+            'หยิบตัวบาคุบินเล่นได้เลยโซนะ! 🦇',
+            'ขอให้รวยๆ เฮงๆ นะโซนะ! ✨'
+          ],
+          picked: [
+            'โซนะ!! บาคุบินได้จริงๆ ด้วย! 🦇',
+            'ว้ายๆ สูงจังเลยโซนะ! 💜',
+            'พาบาคุไปหาลูกพี่คุโรมิทีโซนะ! 🍆',
+            'ลอยละลิ่วเลยโซนะ~ ✨'
+          ],
+          sleep: [
+            'คร่อก... ฝันว่ากินทาโกะยากิโซนะ~ 💤🍆',
+            'งีบแป๊บนะลูกพี่คุโรมิโซนะ... 😴'
+          ],
+          dance: [
+            'เต้นระบำเรียกทรัพย์โซนะ~ 🎵💜',
+            'ดุ๊กดิ๊กๆ โชคดีมาแล้วโซนะ! ✨'
+          ],
+          idle: [
+            'ยืนพักเหนื่อยแป๊บโซนะ~ 🦇',
+            'มองหาเลขเด็ดอยู่โซนะ! 👀'
+          ]
+        },
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-15 h-15 sm:w-[74px] sm:h-[74px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]">
+            <!-- Little Bat Wings -->
+            <path d="M26 52 Q10 42 14 58 Q20 56 26 62 Z" fill="#4c1d95" stroke="#1e162b" stroke-width="2" />
+            <path d="M74 52 Q90 42 86 58 Q80 56 74 62 Z" fill="#4c1d95" stroke="#1e162b" stroke-width="2" />
+            <!-- Chubby Purple Legs -->
+            <g class="kuromi-leg-l">
+              <ellipse cx="40" cy="83" rx="7" ry="8" fill="#7c3aed" stroke="#1e162b" stroke-width="2.2" />
+            </g>
+            <g class="kuromi-leg-r">
+              <ellipse cx="60" cy="83" rx="7" ry="8" fill="#7c3aed" stroke="#1e162b" stroke-width="2.2" />
+            </g>
+            <!-- Round Baku Body -->
+            <ellipse cx="50" cy="64" rx="23" ry="20" fill="#8b5cf6" stroke="#1e162b" stroke-width="2.2" />
+            <ellipse cx="50" cy="67" rx="14" ry="12" fill="#c4b5fd" />
+            <!-- Ears -->
+            <ellipse cx="33" cy="25" rx="6" ry="9" transform="rotate(-22 33 25)" fill="#7c3aed" stroke="#1e162b" stroke-width="2" />
+            <ellipse cx="67" cy="25" rx="6" ry="9" transform="rotate(22 67 25)" fill="#7c3aed" stroke="#1e162b" stroke-width="2" />
+            <!-- Head -->
+            <ellipse cx="50" cy="41" rx="22" ry="19" fill="#8b5cf6" stroke="#1e162b" stroke-width="2.2" />
+            <!-- Cute Tapir Snout -->
+            <ellipse cx="50" cy="46" rx="9" ry="7.5" fill="#a78bfa" stroke="#1e162b" stroke-width="2" />
+            <circle cx="47" cy="46" r="1.5" fill="#1e162b" />
+            <circle cx="53" cy="46" r="1.5" fill="#1e162b" />
+            <!-- Eyes & Blush -->
+            <circle cx="38" cy="39" r="3" fill="#1e162b" />
+            <circle cx="39" cy="38" r="1" fill="#ffffff" />
+            <circle cx="62" cy="39" r="3" fill="#1e162b" />
+            <circle cx="63" cy="38" r="1" fill="#ffffff" />
+            <ellipse cx="33" cy="44" rx="3" ry="1.8" fill="#f472b6" opacity="0.8" />
+            <ellipse cx="67" cy="44" rx="3" ry="1.8" fill="#f472b6" opacity="0.8" />
+            <!-- Smile -->
+            <path d="M45 54 Q50 58 55 54" fill="none" stroke="#1e162b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `
+      },
+      {
+        id: 'melody',
+        name: 'My Melody',
+        badge: '🐰 มายเมโลดี้',
+        speed: 0.85,
+        x: 240,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        dir: 1,
+        tilt: 0,
+        state: 'walk',
+        stateTimer: 280,
+        zzzCooldown: 0,
+        greetCooldown: 0,
+        isDragging: false,
+        hasDragged: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        dragStartX: 0,
+        dragStartY: 0,
+        burstIcons: ['🌸', '🎀', '💕', '🍓', '✨'],
+        quotes: {
+          normal: [
+            'ขอให้โชคดีมีแต่ความสุขนะจ๊ะ 🌸💕',
+            'เมโลดี้เอาใจช่วยคุโรมิจังอยู่น้า~ 🎀',
+            'กดเล่นกับเมโลดี้ได้นะ 🍓✨',
+            'เลขสวยๆ ทั้งนั้นเลยจ้า 💖'
+          ],
+          picked: [
+            'ว้าย! โดนอุ้มลอยฟ้าแล้วจ้า~ 🎀',
+            'อ๊ะ! สูงจังเลย วางเบาๆ น้า~ 🌸',
+            'เหมือนขี่ก้อนเมฆเลยจ้า 💕',
+            'ฮิฮิ สนุกจังเลย! 🍓'
+          ],
+          sleep: [
+            'ง่วงจังเลย... ฝันหวานนะจ๊ะ 💤🌸',
+            'ขอเมโลดี้งีบสักครู่จ้า~ 😴🎀'
+          ],
+          dance: [
+            'ลัลล้า~ เต้นรำให้โชคดีจ้า 🌸🎶',
+            'เย้ๆ อารมณ์ดีจังเลย~ 💖'
+          ],
+          idle: [
+            'แวะชมดอกไม้แป๊บนึงจ้า 🌸',
+            'ยืนยิ้มให้กำลังใจอยู่น้า~ 💕'
+          ]
+        },
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]">
+            <!-- Little Bunny Tail -->
+            <circle cx="27" cy="74" r="5" fill="#ffffff" stroke="#1e162b" stroke-width="1.8" />
+            <!-- Legs -->
+            <g class="kuromi-leg-l">
+              <ellipse cx="42" cy="83" rx="6" ry="7.5" fill="#ffffff" stroke="#1e162b" stroke-width="2" />
+            </g>
+            <g class="kuromi-leg-r">
+              <ellipse cx="58" cy="83" rx="6" ry="7.5" fill="#ffffff" stroke="#1e162b" stroke-width="2" />
+            </g>
+            <!-- Pink Dress Body -->
+            <path d="M35 61 Q50 58 65 61 L69 79 Q50 83 31 79 Z" fill="#ff85c0" stroke="#1e162b" stroke-width="2" />
+            <path d="M41 61 L50 68 L59 61 Z" fill="#ffffff" />
+            <!-- Arms -->
+            <ellipse cx="30" cy="68" rx="4.8" ry="6" transform="rotate(20 30 68)" fill="#ffffff" stroke="#1e162b" stroke-width="1.8" />
+            <ellipse cx="70" cy="68" rx="4.8" ry="6" transform="rotate(-20 70 68)" fill="#ffffff" stroke="#1e162b" stroke-width="1.8" />
+            <!-- Tall Bunny Hood Ears -->
+            <rect x="33" y="6" width="12" height="30" rx="6" fill="#ff69b4" stroke="#1e162b" stroke-width="2" />
+            <rect x="55" y="6" width="12" height="30" rx="6" fill="#ff69b4" stroke="#1e162b" stroke-width="2" />
+            <!-- Pink Bunny Hood -->
+            <ellipse cx="50" cy="42" rx="24" ry="20" fill="#ff69b4" stroke="#1e162b" stroke-width="2" />
+            <!-- Cute Bow / Flower on Ear -->
+            <circle cx="64" cy="24" r="5.5" fill="#ffffff" stroke="#1e162b" stroke-width="1.6" />
+            <circle cx="64" cy="24" r="2.2" fill="#ffd166" />
+            <!-- White Face -->
+            <ellipse cx="50" cy="45" rx="17" ry="13.5" fill="#ffffff" />
+            <ellipse cx="41" cy="44" rx="2.6" ry="3.5" fill="#1e162b" />
+            <ellipse cx="59" cy="44" rx="2.6" ry="3.5" fill="#1e162b" />
+            <ellipse cx="36" cy="48" rx="2.8" ry="1.6" fill="#ff85c0" opacity="0.8" />
+            <ellipse cx="64" cy="48" rx="2.8" ry="1.6" fill="#ff85c0" opacity="0.8" />
+            <ellipse cx="50" cy="46.5" rx="2.3" ry="1.6" fill="#ffd166" />
+            <path d="M46.5 49.5 Q50 52.5 53.5 49.5" fill="none" stroke="#1e162b" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        `
+      },
+      {
+        id: 'cinnamoroll',
+        name: 'Cinnamoroll',
+        badge: '☁️ ชินนามอน',
+        speed: 1.02,
+        x: 340,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        dir: -1,
+        tilt: 0,
+        state: 'walk',
+        stateTimer: 210,
+        zzzCooldown: 0,
+        greetCooldown: 0,
+        isDragging: false,
+        hasDragged: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        dragStartX: 0,
+        dragStartY: 0,
+        burstIcons: ['☁️', '🩵', '✨', '🥐', '💫'],
+        quotes: {
+          normal: [
+            'บ๊อกๆ~ ชินนามอนบินมาให้โชคแล้ว! ☁️🩵',
+            'ลองจับหูยาวๆ ของเค้าลอยขึ้นฟ้าสิ! ✨',
+            'ขอให้เลขเข้าเต็มๆ เลยนะ! 💫',
+            'นุ่มฟูเหมือนก้อนเมฆเลย~ ☁️'
+          ],
+          picked: [
+            'วู้วว~ กระพือหูบินบนฟ้าแล้ว! ☁️🩵',
+            'ลอยสูงจังเลย สนุกจัง! ✨',
+            'พาชินนามอนไปเที่ยวทั่วหน้าจอเลย! 💫',
+            'บ๊อกๆ~ เบาหวิวเหมือนปุยเมฆเลย! ☁️'
+          ],
+          sleep: [
+            'ฟี้~ นอนขดตัวเหมือนซินนามอนโรลเลย 💤☁️',
+            'งีบเอาแรงก่อนบินต่อนะ~ 😴🩵'
+          ],
+          dance: [
+            'กระพือหูเต้นดุ๊กดิ๊ก~ ☁️🎵',
+            'บ๊อกๆ! วันนี้โชคดีแน่นอน! ✨'
+          ],
+          idle: [
+            'นั่งพักรับลมเบาๆ~ ☁️',
+            'เอียงคอสงสัย... ตัวไหนจะออกน้า? 🩵'
+          ]
+        },
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]">
+            <!-- Cinnamon Roll Tail -->
+            <circle cx="28" cy="70" r="6" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <path d="M26 70 Q28 67 30 70 Q28 73 27 70" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+            <!-- Little Paws/Legs -->
+            <g class="kuromi-leg-l">
+              <ellipse cx="42" cy="81" rx="5.5" ry="7" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            </g>
+            <g class="kuromi-leg-r">
+              <ellipse cx="58" cy="81" rx="5.5" ry="7" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            </g>
+            <!-- Fluffy White Body -->
+            <ellipse cx="50" cy="65" rx="18" ry="16" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <!-- Floppy Long Ears -->
+            <path d="M30 40 Q8 44 10 58 Q13 66 28 52 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <path d="M70 40 Q92 44 90 58 Q87 66 72 52 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <!-- Fluffy Head -->
+            <ellipse cx="50" cy="43" rx="22" ry="17" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <!-- Sky Blue Eyes & Pink Cheeks -->
+            <ellipse cx="40" cy="43" rx="2.8" ry="3.8" fill="#0284c7" />
+            <circle cx="40.8" cy="41.8" r="1" fill="#ffffff" />
+            <ellipse cx="60" cy="43" rx="2.8" ry="3.8" fill="#0284c7" />
+            <circle cx="60.8" cy="41.8" r="1" fill="#ffffff" />
+            <ellipse cx="34" cy="47.5" rx="3.5" ry="2" fill="#ff85c0" opacity="0.8" />
+            <ellipse cx="66" cy="47.5" rx="3.5" ry="2" fill="#ff85c0" opacity="0.8" />
+            <!-- Cute Puppy Mouth -->
+            <path d="M46 47 Q48 50 50 47 Q52 50 54 47" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `
+      }
+    ];
+
+    const mascotSpeechTimers = {};
+
+    function setMascotVisualState(m, newState) {
+      m.state = newState;
+      const sprite = document.getElementById(`sprite-${m.id}`);
+      const badge = document.getElementById(`badge-${m.id}`);
+      if (!sprite) return;
+
+      sprite.classList.remove(
+        'kuromi-walk-body',
+        'mascot-state-idle',
+        'mascot-state-sleep',
+        'mascot-state-dance',
+        'mascot-state-air'
+      );
+
+      if (newState === 'sleep') {
+        sprite.classList.add('mascot-state-sleep');
+        if (badge) badge.textContent = `${m.badge} 💤`;
+      } else if (newState === 'dance') {
+        sprite.classList.add('mascot-state-dance');
+        if (badge) badge.textContent = `${m.badge} 🎵`;
+      } else if (newState === 'idle') {
+        sprite.classList.add('mascot-state-idle');
+        if (badge) badge.textContent = `${m.badge} ✨`;
+      } else if (newState === 'air') {
+        sprite.classList.add('mascot-state-air');
+        if (badge) badge.textContent = m.badge;
+      } else {
+        sprite.classList.add('kuromi-walk-body');
+        if (badge) badge.textContent = m.badge;
+      }
+    }
+
+    function pickNextMascotBehavior(m) {
+      const roll = Math.random();
+      if (roll < 0.48) {
+        // Walk around
+        setMascotVisualState(m, 'walk');
+        m.stateTimer = 180 + Math.floor(Math.random() * 220);
+        if (Math.random() < 0.35) m.dir *= -1;
+      } else if (roll < 0.72) {
+        // Stop & rest/look around
+        setMascotVisualState(m, 'idle');
+        m.stateTimer = 120 + Math.floor(Math.random() * 140);
+        if (Math.random() < 0.35) showMascotSpeech(m, 'idle');
+      } else if (roll < 0.88) {
+        // Take a cute nap with floating Zzz
+        setMascotVisualState(m, 'sleep');
+        m.stateTimer = 220 + Math.floor(Math.random() * 180);
+        m.zzzCooldown = 10;
+        showMascotSpeech(m, 'sleep');
+      } else {
+        // Happy celebratory dance
+        setMascotVisualState(m, 'dance');
+        m.stateTimer = 140 + Math.floor(Math.random() * 120);
+        showMascotSpeech(m, 'dance');
+      }
+    }
+
+    function spawnZzzBubble(m) {
+      const burstZone = document.getElementById(`burst-${m.id}`);
+      if (!burstZone) return;
+      const zEl = document.createElement('span');
+      zEl.className = 'zzz-bubble';
+      zEl.textContent = Math.random() > 0.4 ? 'Zzz' : 'zZ';
+      burstZone.appendChild(zEl);
+      setTimeout(() => zEl.remove(), 1750);
+    }
+
+    function initMascotSquad() {
+      const container = document.getElementById('mascotSquadContainer');
+      if (!container) return;
+
+      const screenW = window.innerWidth;
+      mascotDefinitions.forEach((m, idx) => {
+        m.x = Math.min(screenW - 95, 24 + idx * Math.min(115, Math.floor((screenW - 110) / 4)));
+        m.y = 0;
+
+        const el = document.createElement('div');
+        el.id = `mascot-node-${m.id}`;
+        el.style.left = `${m.x}px`;
+        el.style.bottom = `4px`;
+        el.className = 'mascot-walker-item absolute pointer-events-auto cursor-grab active:cursor-grabbing flex flex-col items-center';
+
+        el.innerHTML = `
+          <div id="speech-${m.id}" class="mb-1 px-2.5 py-1 rounded-2xl bg-[#1e132d]/95 text-white border-2 border-[#ff69b4] text-[11px] font-bold whitespace-nowrap shadow-[0_4px_12px_rgba(255,105,180,0.45)] transition-all duration-200 opacity-0 scale-90 pointer-events-none">
+            สวัสดี! 💜
+          </div>
+          <div id="burst-${m.id}" class="relative w-full h-0 pointer-events-none"></div>
+          <div id="sprite-${m.id}" class="kuromi-walk-body transition-transform duration-150">
+            ${m.svg}
+          </div>
+          <span id="badge-${m.id}" class="mt-0.5 px-2 py-0.2 rounded-full bg-[#161022]/85 text-[#e0aaff] border border-[#9d4edd]/60 text-[10px] font-semibold pointer-events-none">
+            ${m.badge}
+          </span>
+        `;
+
+        // Pointer Down (Start Drag or Click)
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          el.setPointerCapture(e.pointerId);
+          m.isDragging = true;
+          m.hasDragged = false;
+          m.vx = 0;
+          m.vy = 0;
+          m.tilt = 0;
+          m.dragStartX = e.clientX;
+          m.dragStartY = e.clientY;
+          m.dragOffsetX = e.clientX - m.x;
+          m.dragOffsetY = (window.innerHeight - e.clientY) - m.y;
+
+          setMascotVisualState(m, 'air');
+          const sprite = document.getElementById(`sprite-${m.id}`);
+          if (sprite) sprite.classList.add('mascot-picked');
+          playPopSound(760);
+          showMascotSpeech(m, 'picked');
+        });
+
+        // Pointer Move (Smooth Dragging with Velocity Smoothing)
+        el.addEventListener('pointermove', (e) => {
+          if (!m.isDragging) return;
+          const moveDist = Math.hypot(e.clientX - m.dragStartX, e.clientY - m.dragStartY);
+          if (moveDist > 6) {
+            m.hasDragged = true;
+          }
+
+          const maxLeft = Math.max(20, window.innerWidth - 95);
+          const maxBottom = Math.max(40, window.innerHeight - 130);
+
+          const nextX = Math.max(8, Math.min(maxLeft, e.clientX - m.dragOffsetX));
+          const nextY = Math.max(0, Math.min(maxBottom, (window.innerHeight - e.clientY) - m.dragOffsetY));
+
+          // Smooth exponential velocity tracking so throwing/dropping feels silky smooth
+          const rawVx = nextX - m.x;
+          const rawVy = nextY - m.y;
+          m.vx = m.vx * 0.55 + Math.max(-14, Math.min(14, rawVx)) * 0.45;
+          m.vy = m.vy * 0.55 + Math.max(-14, Math.min(14, rawVy)) * 0.45;
+          m.tilt = Math.max(-18, Math.min(18, m.vx * 1.4));
+
+          m.x = nextX;
+          m.y = nextY;
+
+          if (Math.abs(rawVx) > 0.5) {
+            m.dir = rawVx > 0 ? 1 : -1;
+          }
+        });
+
+        // Pointer Up (Smooth Release & Soft Landing)
+        const releaseMascot = () => {
+          if (!m.isDragging) return;
+          m.isDragging = false;
+          const sprite = document.getElementById(`sprite-${m.id}`);
+          if (sprite) sprite.classList.remove('mascot-picked');
+
+          if (!m.hasDragged) {
+            // Treated as a gentle tap/click -> Wake up, Jump & Bless!
+            m.y = 0;
+            m.vy = 0;
+            m.vx = 0;
+            m.tilt = 0;
+            setMascotVisualState(m, 'dance');
+            m.stateTimer = 150;
+            triggerMascotPet(m);
+          } else {
+            // Smooth airborne glide & gentle cushion bounce on landing
+            setMascotVisualState(m, m.y > 2 ? 'air' : 'walk');
+            m.stateTimer = 180;
+            playPopSound(620);
+          }
+        };
+
+        el.addEventListener('pointerup', releaseMascot);
+        el.addEventListener('pointercancel', releaseMascot);
+
+        container.appendChild(el);
+      });
+    }
+
+    function showMascotSpeech(m, mode = 'normal', customText = null) {
+      const bubble = document.getElementById(`speech-${m.id}`);
+      if (!bubble) return;
+
+      const list = m.quotes[mode] || m.quotes.normal;
+      bubble.textContent = customText || list[Math.floor(Math.random() * list.length)];
+      bubble.classList.remove('opacity-0', 'scale-90');
+      bubble.classList.add('opacity-100', 'scale-100');
+
+      clearTimeout(mascotSpeechTimers[m.id]);
+      mascotSpeechTimers[m.id] = setTimeout(() => {
+        bubble.classList.remove('opacity-100', 'scale-100');
+        bubble.classList.add('opacity-0', 'scale-90');
+      }, 2600);
+    }
+
+    function triggerMascotPet(m) {
+      const sprite = document.getElementById(`sprite-${m.id}`);
+      const burstZone = document.getElementById(`burst-${m.id}`);
+      if (sprite) {
+        sprite.classList.remove('kuromi-jumping');
+        void sprite.offsetWidth;
+        sprite.classList.add('kuromi-jumping');
+      }
+
+      if (burstZone) {
+        const icon = m.burstIcons[Math.floor(Math.random() * m.burstIcons.length)];
+        const burstEl = document.createElement('span');
+        burstEl.className = 'heart-burst';
+        burstEl.textContent = icon;
+        burstZone.appendChild(burstEl);
+        setTimeout(() => burstEl.remove(), 950);
+      }
+
+      playPopSound(920);
+      showMascotSpeech(m, 'normal');
+    }
+
+    function recallAllMascots() {
+      const screenW = window.innerWidth;
+      mascotDefinitions.forEach((m, idx) => {
+        m.isDragging = false;
+        m.x = Math.min(screenW - 95, 24 + idx * Math.min(115, Math.floor((screenW - 110) / 4)));
+        m.y = 75 + idx * 20; // Gentle float down
+        m.vy = 1.5;
+        m.vx = 0;
+        m.tilt = 0;
+        setMascotVisualState(m, 'air');
+        m.stateTimer = 180;
+        const sprite = document.getElementById(`sprite-${m.id}`);
+        if (sprite) sprite.classList.remove('mascot-picked');
+        showMascotSpeech(m, 'normal', 'มารวมตัวแล้วจ้า! 💜✨');
+      });
+      playPopSound(880);
+      showToast('เรียกแก๊งคุโรมิและเพื่อนๆ กลับมารวมตัวแล้ว! 🧲💜', '😈');
+    }
+
+    function toggleWalkingKuromi() {
+      walkerEnabled = !walkerEnabled;
+      const layer = document.getElementById('walkingKuromiLayer');
+      const statusText = document.getElementById('walkerStatusText');
+
+      if (layer) {
+        layer.style.display = walkerEnabled ? 'block' : 'none';
+      }
+      if (statusText) {
+        statusText.textContent = walkerEnabled ? 'เดินเล่น' : 'ซ่อนอยู่';
+      }
+      playPopSound(walkerEnabled ? 840 : 480);
+      showToast(walkerEnabled ? 'แก๊งคุโรมิและเพื่อนๆ ออกมาเดินเล่นแล้ว! 😈💜' : 'ซ่อนแก๊งน้องๆ เรียบร้อยแล้ว', '😈');
+    }
+
+    let lastMascotFrameTime = performance.now();
+
+    function updateWalkingKuromi(now = performance.now()) {
+      // Frame-rate independent delta time (normalized to 60fps, clamped for tab switch safety)
+      const dt = Math.min(2.2, Math.max(0.4, (now - lastMascotFrameTime) / 16.67));
+      lastMascotFrameTime = now;
+
+      if (walkerEnabled) {
+        const maxLeft = Math.max(40, window.innerWidth - 95);
+
+        mascotDefinitions.forEach((m) => {
+          const node = document.getElementById(`mascot-node-${m.id}`);
+          const sprite = document.getElementById(`sprite-${m.id}`);
+          if (!node || !sprite) return;
+
+          if (m.greetCooldown > 0) m.greetCooldown -= dt;
+
+          if (!m.isDragging) {
+            // Smooth Airborne Physics & Soft Cushion Landing
+            if (m.y > 0 || Math.abs(m.vy) > 0.05) {
+              if (m.state !== 'air') setMascotVisualState(m, 'air');
+
+              // Gentle gravity + air drag for floaty, smooth fall
+              m.vy -= 0.42 * dt;
+              m.vy *= Math.pow(0.985, dt);
+              m.vx *= Math.pow(0.965, dt);
+
+              m.y += m.vy * dt;
+              m.x += m.vx * dt;
+              m.tilt *= Math.pow(0.9, dt);
+
+              // Soft wall bounce
+              if (m.x >= maxLeft) {
+                m.x = maxLeft;
+                m.vx = -Math.abs(m.vx) * 0.55;
+                m.dir = -1;
+              } else if (m.x <= 8) {
+                m.x = 8;
+                m.vx = Math.abs(m.vx) * 0.55;
+                m.dir = 1;
+              }
+
+              // Soft floor landing with gentle cushion bounce
+              if (m.y <= 0) {
+                m.y = 0;
+                if (Math.abs(m.vy) > 3.6) {
+                  m.vy = -m.vy * 0.34;
+                  m.vx *= 0.72;
+                  // Squash & stretch effect on soft landing
+                  sprite.style.transform = 'scale(1.14, 0.86)';
+                  setTimeout(() => {
+                    if (sprite) sprite.style.transform = '';
+                  }, 140);
+                } else {
+                  // Settled cleanly onto ground!
+                  m.vy = 0;
+                  m.vx = 0;
+                  m.tilt = 0;
+                  sprite.style.transform = '';
+                  setMascotVisualState(m, 'walk');
+                  m.stateTimer = 160 + Math.floor(Math.random() * 140);
+                }
+              }
+            } else {
+              // Grounded Autonomous Behavior State Machine
+              m.tilt *= Math.pow(0.82, dt);
+              m.stateTimer -= dt;
+
+              if (m.stateTimer <= 0) {
+                pickNextMascotBehavior(m);
+              }
+
+              if (m.state === 'walk') {
+                if (Math.random() < 0.002 * dt) {
+                  m.dir *= -1;
+                }
+                m.x += m.dir * m.speed * dt;
+
+                if (m.x >= maxLeft) {
+                  m.x = maxLeft;
+                  m.dir = -1;
+                } else if (m.x <= 8) {
+                  m.x = 8;
+                  m.dir = 1;
+                }
+              } else if (m.state === 'sleep') {
+                m.zzzCooldown -= dt;
+                if (m.zzzCooldown <= 0) {
+                  spawnZzzBubble(m);
+                  m.zzzCooldown = 68;
+                }
+              } else if (m.state === 'idle') {
+                // Occasionally glance left/right while resting
+                if (Math.random() < 0.008 * dt) {
+                  m.dir *= -1;
+                }
+              }
+            }
+          }
+
+          node.style.left = `${m.x}px`;
+          node.style.bottom = `${4 + m.y}px`;
+          const svgEl = sprite.querySelector('svg');
+          if (svgEl) {
+            const flipX = m.dir === 1 ? -1 : 1;
+            svgEl.style.transform = `scaleX(${flipX}) rotate(${m.tilt.toFixed(1)}deg)`;
+          }
+        });
+
+        // Cute Friend Interaction when two grounded mascots cross paths
+        for (let i = 0; i < mascotDefinitions.length; i++) {
+          for (let j = i + 1; j < mascotDefinitions.length; j++) {
+            const a = mascotDefinitions[i];
+            const b = mascotDefinitions[j];
+            if (
+              !a.isDragging && !b.isDragging &&
+              a.y === 0 && b.y === 0 &&
+              a.state !== 'sleep' && b.state !== 'sleep' &&
+              a.greetCooldown <= 0 && b.greetCooldown <= 0 &&
+              Math.abs(a.x - b.x) < 42
+            ) {
+              a.greetCooldown = 480;
+              b.greetCooldown = 480;
+              if (Math.random() < 0.45) {
+                setMascotVisualState(a, 'dance');
+                a.stateTimer = 110;
+                showMascotSpeech(a, 'normal', `เย้! เจอ ${b.name} แล้ว 💜`);
+              }
+            }
+          }
+        }
+      }
+      requestAnimationFrame(updateWalkingKuromi);
+    }
+
+    // Initialize default sample '15790', Season Canvas & Mascot Squad on load
+    window.addEventListener('resize', resizeSeasonCanvas);
     window.onload = function () {
       calculateWin(false);
+      resizeSeasonCanvas();
+      initSeasonParticles();
+      renderSeasonLoop();
+      initMascotSquad();
+      lastMascotFrameTime = performance.now();
+      requestAnimationFrame(updateWalkingKuromi);
+      setTimeout(() => showMascotSpeech(mascotDefinitions[0], 'normal', 'ลองหยิบพวกเราเล่นดูสิ! 💜'), 1000);
     };
   </script>
 </body>
